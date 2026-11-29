@@ -6,8 +6,8 @@
   var WORKER = window.CART_WORKER || "https://naukri-saathi.techsamjhoraj.workers.dev", KEY = "psr-cart";   // CART_WORKER is only set on local test pages
   var PRODUCTS = window.CART_PRODUCTS = window.CART_PRODUCTS || [
     { id: "paisa-book-1-en", title: "Paisa Samjho: Salary se Savings tak (Money Book 1, English PDF)", price: 249, cover: "img/book/cover-en.jpg?v=3", gum: "https://samjhowithraj.gumroad.com/l/paisa-samjho-en" },
-    { id: "money-bundle", title: "Paisa Samjho: Salary se Savings tak (Money Book 1, English + हिंदी PDF)", price: 399, cover: "img/book/book-3d-en.jpg?v=1", gum: "https://samjhowithraj.gumroad.com/l/paisa-samjho-both" },
-    { id: "paisa-book-1-hi", title: "पैसा समझो: सैलरी से सेविंग्स तक (Money Book 1, हिंदी PDF)", price: 249, cover: "img/book/cover-hindi.jpg?v=1", gum: "https://samjhowithraj.gumroad.com/l/paisa-samjho-hindi" }
+    { id: "money-bundle", title: "Paisa Samjho: Salary se Savings tak (Money Book 1, English + Hindi PDF)", price: 399, cover: "img/book/book-3d-en.jpg?v=1", gum: "https://samjhowithraj.gumroad.com/l/paisa-samjho-both" },
+    { id: "paisa-book-1-hi", title: "Paisa Samjho: Salary se Savings tak (Money Book 1, Hindi PDF)", price: 249, cover: "img/book/cover-hindi.jpg?v=1", gum: "https://samjhowithraj.gumroad.com/l/paisa-samjho-hindi" }
   ];
   var ALIAS = {};
   function norm(id) { id = String(id || ""); return ALIAS[id] || id; }
