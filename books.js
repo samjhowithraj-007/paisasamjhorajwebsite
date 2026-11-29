@@ -5,7 +5,7 @@
    Exposes window.PSRBOOKS.route(page, id, query) -> {html, title}. Loaded before app.js; uses BOOK, SHOP, LANG and openSample from app.js at call time. */
 (function () {
   // Turn on only when Raj has made the Dodo product, the Worker knows it and accepts this site, and Raj says yes.
-  const CART_LIVE = false || (location.hostname === "localhost" && /[?&]cart=1/.test(location.search));   // localhost test: ?cart=1
+  const CART_LIVE = true;   // localhost test: ?cart=1
   const AUTH = { supabaseUrl: "https://vnktvgiordacnyxbwaae.supabase.co", anonKey: "sb_publishable_e4fMGkoBfVsvvWudF9JTsQ_iWj-l8iT" };   // public key, same account system as techsamjhoraj.com
   const K_USER = "psr-user", K_SESS = "psr-session";
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -88,7 +88,7 @@
         ${gumNote(B)}<p class="bk-note" style="margin-top:8px">Prices are in rupees, plus tax at checkout. Technology and exam books are on <a href="https://www.techsamjhoraj.com/#shop">our Tech site</a> and <a href="https://www.dimaagdada.com/reasoning-puzzles/">Dimaag Dada</a>.</p></section>
       <section aria-labelledby="bk-sets"><div class="bk-eyebrow">Sets</div><h2 id="bk-sets">Both editions together</h2>
         <div class="bk-set" style="margin-top:12px"><div class="im" aria-hidden="true"><img src="img/book/cover-en.jpg?v=3" alt="" width="60" height="85"><img src="img/book/cover-hindi.jpg?v=1" alt="" width="60" height="85"></div>
-          <div class="tx"><h3>Money Book 1: English + हिंदी</h3><p>Both PDFs of Salary se Savings tak in one purchase. Sold on Gumroad.</p><div class="pr"><b>₹399</b> <span class="bk-note">for both editions</span></div><a class="bk-btn pri" href="https://samjhowithraj.gumroad.com/l/paisa-samjho-both" target="_blank" rel="noopener">Buy both on Gumroad ↗</a></div></div></section>
+          <div class="tx"><h3>Money Book 1: English + हिंदी</h3><p>Both PDFs of Salary se Savings tak in one purchase, plus tax at checkout.</p><div class="pr"><b>₹399</b> <span class="bk-note">for both editions, plus tax</span></div>${canCart() ? `<button type="button" class="bk-btn pri" data-bk-cart="money-bundle">Add both to cart · ₹399</button>` : `<a class="bk-btn pri" href="https://samjhowithraj.gumroad.com/l/paisa-samjho-both" target="_blank" rel="noopener">Buy both on Gumroad ↗</a>`}</div></div></section>
       <section aria-labelledby="bk-i"><h2 id="bk-i">Real pages from Money Book 1</h2><p class="bk-lead" style="margin:6px 0 0">Pages from the free sample. Swipe to see more.</p>
         <div class="bk-pages" role="list">${B.pages.map(g => `<figure role="listitem"><img src="${g[0]}" alt="${esc(g[1])}" width="642" height="909" loading="lazy"><figcaption><b>${esc(g[1])}</b> ${esc(g[2])}</figcaption></figure>`).join("")}</div>
         <div class="bk-btns" style="margin-top:8px"><button class="bk-btn" type="button" onclick="openSample('en')">Read free: English</button><button class="bk-btn" type="button" onclick="openSample('hindi')">Read free: हिंदी</button></div></section>
@@ -182,7 +182,7 @@
   function ppSum() {
     const el = document.getElementById("pp-sum"); if (!el) return;
     const n = document.querySelectorAll("[data-pp-pick]:checked").length;
-    el.textContent = n ? `${n} selected · ₹${n * 249} + tax` : "Nothing selected";
+    el.textContent = n ? `${n} selected · ₹${n === 2 ? 399 : 249} + tax` : "Nothing selected";
   }
   function ppSync(t) {
     const i = Math.round(t.scrollLeft / Math.max(1, t.clientWidth)), n = t.children.length, c = document.getElementById("pp-count");
@@ -206,7 +206,8 @@
       const ids = [...document.querySelectorAll("[data-pp-pick]:checked")].map(r => r.dataset.ppPick), m = document.getElementById("pp-msg");
       if (!ids.length) { if (m) m.textContent = "Tick at least one edition first."; return; }
       if (!window.Cart) { if (m) m.textContent = "The cart is not available right now. Please reload the page."; return; }
-      ids.forEach(id => Cart.add(id)); Cart.open(); return;
+      if (ids.indexOf("paisa-book-1-en") >= 0 && ids.indexOf("paisa-book-1-hi") >= 0) Cart.add("money-bundle"); else ids.forEach(id => Cart.add(id));
+      Cart.open(); return;
     }
     const tab = e.target.closest(".bk-tab"); if (tab) { setTab(tab.dataset.tab); return; }
     const gt = e.target.closest("[data-bk-tab]"); if (gt) { e.preventDefault(); setTab(gt.dataset.bkTab); goTo("bk-lib"); return; }
