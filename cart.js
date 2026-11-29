@@ -5,9 +5,9 @@
 (function () {
   var WORKER = window.CART_WORKER || "https://naukri-saathi.techsamjhoraj.workers.dev", KEY = "psr-cart";   // CART_WORKER is only set on local test pages
   var PRODUCTS = window.CART_PRODUCTS = window.CART_PRODUCTS || [
-    { id: "paisa-book-1-en", title: "Paisa Samjho: Salary se Savings tak (Money Book 1, English PDF)", price: 249, cover: "img/book/cover-en.jpg?v=3", gum: "https://samjhowithraj.gumroad.com/l/paisa-samjho-en" },
-    { id: "money-bundle", title: "Paisa Samjho: Salary se Savings tak (Money Book 1, English + Hindi PDF)", price: 399, cover: "img/book/book-3d-en.jpg?v=1", gum: "https://samjhowithraj.gumroad.com/l/paisa-samjho-both" },
-    { id: "paisa-book-1-hi", title: "Paisa Samjho: Salary se Savings tak (Money Book 1, Hindi PDF)", price: 249, cover: "img/book/cover-hindi.jpg?v=1", gum: "https://samjhowithraj.gumroad.com/l/paisa-samjho-hindi" }
+    { id: "paisa-book-1-en", title: "Paisa Samjho: Salary se Savings tak (Money Book 1, English PDF)", price: 249, cover: "img/book/cover-en.jpg?v=3" },
+    { id: "money-bundle", title: "Paisa Samjho: Salary se Savings tak (Money Book 1, English + Hindi PDF)", price: 399, cover: "img/book/book-3d-en.jpg?v=1" },
+    { id: "paisa-book-1-hi", title: "Paisa Samjho: Salary se Savings tak (Money Book 1, Hindi PDF)", price: 249, cover: "img/book/cover-hindi.jpg?v=1" }
   ];
   var ALIAS = {};
   function norm(id) { id = String(id || ""); return ALIAS[id] || id; }
@@ -60,7 +60,7 @@
         "<div class='sum'><div class='ln big'><span>Estimated total</span><span>Rs " + total() + "</span></div>" +
         "<p class='note'>Plus tax. The final amount is shown on the " + (off ? "payment page" : "secure Dodo Payments page") + ".</p>" +
         (off
-          ? "<p class='soon'><b>Checkout on this site opens soon.</b> Buy on Gumroad now:</p>" + a.map(function (id) { var i = info(id); return i.gum ? "<a class='go gum' href='" + i.gum + "' target='_blank' rel='noopener'>Buy on Gumroad: " + esc(i.title.replace(/^.*\((Money Book 1, )?/, "").replace(/\)$/, "")) + " &#8599;</a>" : ""; }).join("")
+          ? "<p class='soon'><b>Checkout on this site opens soon.</b></p>"
           : "<button type='button' class='go' data-go>Check out</button><p class='trust'>Secure payment by Dodo Payments</p>") + "<p class='note' id='tsrCartMsg' aria-live='polite'></p></div>"
         : "<div class='empty'><p>Your cart is empty.</p><p><a href='#books' data-close>See the books</a></p></div>");
     p.onclick = function (e) {

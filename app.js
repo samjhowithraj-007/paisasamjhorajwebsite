@@ -992,8 +992,8 @@ const BOOK = { title:"Paisa Samjho: Salary se Savings tak", cover:"img/book/cove
   en:"books/paisa-samjho-sample-en.pdf", hindi:"books/paisa-samjho-sample-hindi.pdf", link:"https://samjhowithraj.gumroad.com/l/paisa-samjho-free-sample", fullCover:"img/book/full-en.jpg?v=3",
   // Price from Raj: ₹249 per edition (English, Hindi), plus tax at checkout. launchEnds is kept for old launch-week code paths only.
   launchEnds:"2026-11-18T23:59:00+05:30",
-  buy:[{ label:"English", price:249, link:"https://samjhowithraj.gumroad.com/l/paisa-samjho-en" },
-       { label:"हिंदी", price:249, link:"https://samjhowithraj.gumroad.com/l/paisa-samjho-hindi" }],   // Raj 25 Nov: English + Hindi only; Hinglish and the 3-language bundle unpublished on Gumroad
+  buy:[{ label:"English", price:249, link:"#books/money-book-1" },
+       { label:"Hindi", price:249, link:"#books/money-book-1" }],   // Raj 25 Nov: English + Hindi only; Hinglish and the 3-language bundle unpublished on Gumroad
   code:"", codeEnds:"", // public launch code dropped 1 Nov 2026 (launch discount goes to sign-ups only)
   live:true, launch:"soon" };   // on sale since 11 Nov 2026
 // Shop cover follows the site language (Hindi / Hinglish editions have their own covers).
@@ -1007,7 +1007,7 @@ function bookCard(){
   return `<div class="item book-sample book-one"><div class="art"><img src="${book3d()}" alt="3D cover of the money book ${BOOK.title}" width="388" height="520" loading="lazy"></div>
       <div class="row" style="justify-content:flex-start">${BOOK.live ? `<span class="tag">New book</span>` : `<span class="tag">Coming soon</span>`}<span class="tag">PDF · 20 chapters</span><span class="tag">English · हिंदी</span></div>
       <h3>${BOOK.title}</h3><p>Raj's money book with the Verma family and Gullak Bhai: worked rupee examples, practice with answers and a worksheet in every chapter.</p>
-      ${BOOK.live ? `<div class="row buy-row">${BOOK.buy.map((x, i) => `<a class="btn${i === (LANG === "hi" ? 1 : 0) ? " cta" : ""}" href="${x.link}" target="_blank" rel="noopener">Buy the book: ${x.label} · ₹${lw && x.launch ? x.launch : x.price}${lw && x.launch ? ` <s>₹${x.price}</s>` : ""} ↗</a>`).join("")}</div>
+      ${BOOK.live ? `<div class="row buy-row">${BOOK.buy.map((x, i) => `<a class="btn${i === (LANG === "hi" ? 1 : 0) ? " cta" : ""}" href="${x.link}">Buy the book: ${x.label} · ₹${lw && x.launch ? x.launch : x.price}${lw && x.launch ? ` <s>₹${x.price}</s>` : ""}</a>`).join("")}</div>
       `: ""}
       <h4 class="sample-h">See how it looks: chapters 1 to 3 are free</h4>
       <div class="row" style="justify-content:flex-start">${read}</div>

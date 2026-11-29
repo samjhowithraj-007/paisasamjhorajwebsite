@@ -16,8 +16,8 @@
   const PG = "img/book/pages/";
   const BOOKS = [
     { id: "money-book-1", status: "live", fam: "family", price: 249,
-      eds: [{ k: "en", label: "English", cart: "paisa-book-1-en", price: 249, gum: "https://samjhowithraj.gumroad.com/l/paisa-samjho-en", sample: "en", cover: "img/book/cover-en.jpg?v=3" },
-            { k: "hi", label: "Hindi", cart: "paisa-book-1-hi", price: 249, gum: "https://samjhowithraj.gumroad.com/l/paisa-samjho-hindi", sample: "hindi", cover: "img/book/cover-hindi.jpg?v=1" }],
+      eds: [{ k: "en", label: "English", cart: "paisa-book-1-en", price: 249, sample: "en", cover: "img/book/cover-en.jpg?v=3" },
+            { k: "hi", label: "Hindi", cart: "paisa-book-1-hi", price: 249, sample: "hindi", cover: "img/book/cover-hindi.jpg?v=1" }],
       title: "Paisa Samjho: Salary se Savings tak", short: "Money Book 1", pill: "English · Hindi",
       cover: "img/book/book-3d-en.jpg?v=1", w: 388, h: 520,
       meta: "PDF · 242 pages · 20 chapters · English and Hindi editions",
@@ -33,7 +33,7 @@
       levels: [["Basic", [["Where does the salary go?", 1], ["Need, want or pressure?", 12], ["Does 50-30-20 fit your family?", 23], ["Diwali doesn't come \"suddenly\"", 34], ["Inflation: the silent thief", 45], ["The salary went up. Why didn't the savings?", 56], ["The 15-minute money meeting", 67]]],
                ["Intermediate", [["The family report card: net worth", 78], ["How big should the emergency fund be?", 89], ["How to save your first ₹50,000", 100], ["Where to keep the emergency money", 111], ["Is the company health insurance enough?", 122], ["How much term insurance?", 133], ["Keep insurance and investment separate", 144]]],
                ["Expert", [["The credit card minimum due is a trap", 155], ["Three loans: which one first?", 166], ["Is no-cost EMI really free?", 177], ["The repo rate went up: same EMI, longer loan?", 188], ["UPI fraud: 5 mistakes", 199], ["20 rules, 1 family plan", 210]]]],
-      pages: [[PG + "en-ch1-story.webp", "The Verma family story", "Chapter 1, English"], [PG + "en-ch1-jars.webp", "The 3 jars", "Chapter 1: one rule, three jars"], [PG + "en-ch3-example.webp", "A worked example", "Chapter 3: does 50-30-20 fit?"], [PG + "hi-ch1-story.webp", "Hindi edition", "वर्मा परिवार की कहानी"]],
+      pages: [[PG + "en-ch1-story.webp", "The Verma family story", "Chapter 1, English"], [PG + "en-ch1-jars.webp", "The 3 jars", "Chapter 1: one rule, three jars"], [PG + "en-ch3-example.webp", "A worked example", "Chapter 3: does 50-30-20 fit?"], [PG + "hi-ch1-story.webp", "Hindi edition", "The Verma family story, in Hindi"]],
       faq: [["Which language should I pick?", "Money Book 1 comes in English and Hindi. Each is a separate PDF with the same 20 chapters, so pick the one you read easiest, or both."], ["Can I read a free preview first?", "Yes. Chapters 1 to 3 are free, in English and Hindi. Use the Read free buttons on this page."], ["Will this make me rich or promise returns?", "No. It is financial education, not advice. The numbers are examples with a fictional family, and nothing here is a promise of returns."], ["What do I get after paying?", "A PDF ebook. The download link is shown after payment and also sent to your email. Nothing is printed or shipped."], ["Something wrong with my copy?", "If the file does not arrive or does not open, write to us within 7 days. See the <a href=\"refund.html\">refund policy</a>."]],
       sample: true },
     { id: "kauri-pocket-money", status: "soon", fam: "kids", title: "Kauri's Pocket Money Adventure", short: "For kids", pill: "Ages 9–13",
@@ -53,9 +53,9 @@
   function buyBtns(b, big) {
     if (b.status !== "live") return `<span class="bk-btn" aria-disabled="true">Coming soon</span>`;
     if (canCart()) return b.eds.map((e, i) => `<button type="button" class="bk-btn${i ? "" : " pri"}" data-bk-cart="${e.cart}" aria-label="Add ${e.label} edition to cart, ₹${e.price}">${big ? "Add " : "+ "}${e.label} · ₹${e.price}</button>`).join("");
-    return b.eds.map((e, i) => `<a class="bk-btn${i ? "" : " pri"}" href="${e.gum}" target="_blank" rel="noopener">Buy ${e.label} · ₹${e.price} ↗</a>`).join("");
+    return `<a class="bk-btn pri" href="#books/${b.id}">See the book and buy</a>`;   // only if the cart script failed to load
   }
-  const gumNote = b => CART_LIVE || !canCart() ? "" : `<p class="bk-note">Checkout opens soon. Buy now on Gumroad: ${b.eds.map(e => `<a href="${e.gum}" target="_blank" rel="noopener">${e.label} ↗</a>`).join(" · ")}</p>`;
+  const gumNote = () => "";
 
   function card(b) {
     const stage = b.icon ? `<img class="ic" src="${b.cover}" alt="" width="${b.w}" height="${b.h}" loading="lazy">` : `<img class="cv" src="${b.cover}" alt="${esc(b.title)} book cover" width="${b.w}" height="${b.h}" loading="lazy">`;
@@ -88,7 +88,7 @@
         ${gumNote(B)}<p class="bk-note" style="margin-top:8px">Prices are in rupees, plus tax at checkout. Technology and exam books are on <a href="https://www.techsamjhoraj.com/#shop">our Tech site</a> and <a href="https://www.dimaagdada.com/reasoning-puzzles/">Dimaag Dada</a>.</p></section>
       <section aria-labelledby="bk-sets"><div class="bk-eyebrow">Sets</div><h2 id="bk-sets">Both editions together</h2>
         <div class="bk-set" style="margin-top:12px"><div class="im" aria-hidden="true"><img src="img/book/cover-en.jpg?v=3" alt="" width="60" height="85"><img src="img/book/cover-hindi.jpg?v=1" alt="" width="60" height="85"></div>
-          <div class="tx"><h3>Money Book 1: English + Hindi</h3><p>Both PDFs of Salary se Savings tak in one purchase, plus tax at checkout.</p><div class="pr"><b>₹399</b> <span class="bk-note">for both editions, plus tax</span></div>${canCart() ? `<button type="button" class="bk-btn pri" data-bk-cart="money-bundle">Add both to cart · ₹399</button>` : `<a class="bk-btn pri" href="https://samjhowithraj.gumroad.com/l/paisa-samjho-both" target="_blank" rel="noopener">Buy both on Gumroad ↗</a>`}</div></div></section>
+          <div class="tx"><h3>Money Book 1: English + Hindi</h3><p>Both PDFs of Salary se Savings tak in one purchase, plus tax at checkout.</p><div class="pr"><b>₹399</b> <span class="bk-note">for both editions, plus tax</span></div>${canCart() ? `<button type="button" class="bk-btn pri" data-bk-cart="money-bundle">Add both to cart · ₹399</button>` : `<a class="bk-btn pri" href="#books/money-book-1">See the book and buy</a>`}</div></div></section>
       <section aria-labelledby="bk-i"><h2 id="bk-i">Real pages from Money Book 1</h2><p class="bk-lead" style="margin:6px 0 0">Pages from the free sample. Swipe to see more.</p>
         <div class="bk-pages" role="list">${B.pages.map(g => `<figure role="listitem"><img src="${g[0]}" alt="${esc(g[1])}" width="642" height="909" loading="lazy"><figcaption><b>${esc(g[1])}</b> ${esc(g[2])}</figcaption></figure>`).join("")}</div>
         <div class="bk-btns" style="margin-top:8px"><button class="bk-btn" type="button" onclick="openSample('en')">Read free: English</button><button class="bk-btn" type="button" onclick="openSample('hindi')">Read free: Hindi</button></div></section>
