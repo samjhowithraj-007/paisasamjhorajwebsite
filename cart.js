@@ -72,6 +72,74 @@
   function close() { if (box) box.classList.remove("on"); try { if (last && last.focus) last.focus(); } catch (e) {} }
   function msg(t) { var m = document.getElementById("tsrCartMsg"); if (m) m.textContent = t; }
 
+  /* ---- Dodo checkout inside our page (overlay, same tab). Pattern from the Tech cart; own styles are injected first so the panel is never unstyled. ---- */
+  var co, coSt, dodoLoad, dodoInit, dodoMode, RETURN_URL = "";
+  function coCss() {
+    if (coSt) return; coSt = document.createElement("style");
+    coSt.textContent = ".tsr-co{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;background:rgba(10,25,18,.55);padding:12px}.tsr-co.on{display:flex}" +
+      ".tsr-co .md{width:min(480px,100%);max-height:calc(100vh - 24px);overflow:auto;border-radius:24px;background:#fffdf8;color:#153c2a;font:15px/1.45 system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.4)}" +
+      ".tsr-co .top{background:#104732;color:#fff;padding:16px 18px 14px;border-radius:24px 24px 0 0}.tsr-co .brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700}" +
+      ".tsr-co .brand button{border:0;background:rgba(255,255,255,.18);color:#fff;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}" +
+      ".tsr-co .steps{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}.tsr-co .steps b{background:rgba(255,255,255,.22);padding:7px 14px;border-radius:99px}" +
+      ".tsr-co .frame{padding:8px 12px;min-height:420px}.tsr-co .frame iframe{width:100%!important;border:0;min-height:520px}" +
+      ".tsr-co .bd{margin:0 16px;padding:10px 14px;border-radius:14px;background:#eef3e6}.tsr-co .bd .ln{display:flex;justify-content:space-between;margin:4px 0}.tsr-co .bd .ln.big{font-weight:700;font-size:17px}" +
+      ".tsr-co .fine{padding:8px 16px 16px;margin:0;font-size:13px;color:#536459}.tsr-co .fine a{color:#104732}" +
+      ".tsr-co .ex{padding:28px 22px 22px;text-align:center}.tsr-co .ex h3{margin:0 0 8px;font-size:20px;color:#153c2a}.tsr-co .ex p{margin:0 0 16px;color:#536459}" +
+      ".tsr-co .row{display:grid;gap:10px}.tsr-co .row button{min-height:48px;border-radius:14px;border:1.5px solid #104732;background:#fff;color:#104732;font:700 16px system-ui,sans-serif;cursor:pointer}.tsr-co .row button.cont{background:#104732;color:#fff}" +
+      ":root[data-theme=\"dark\"] .tsr-co .md{background:#101915;color:#e9f1ec}:root[data-theme=\"dark\"] .tsr-co .top{background:#16563d}:root[data-theme=\"dark\"] .tsr-co .bd{background:#16241d}:root[data-theme=\"dark\"] .tsr-co .ex h3{color:#e9f1ec}:root[data-theme=\"dark\"] .tsr-co .ex p,:root[data-theme=\"dark\"] .tsr-co .fine{color:#9fb1a7}:root[data-theme=\"dark\"] .tsr-co .row button{background:#101915;color:#3ccf8e;border-color:#3ccf8e}:root[data-theme=\"dark\"] .tsr-co .row button.cont{background:#3ccf8e;color:#04140c}";
+    document.head.appendChild(coSt);
+  }
+  function ensureCo() {
+    css(); coCss();
+    if (co) return;
+    co = document.createElement("div"); co.className = "tsr-co"; co.setAttribute("role", "dialog"); co.setAttribute("aria-modal", "true"); document.body.appendChild(co);
+    co.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t === co || t.hasAttribute("data-co-x")) { showExit(); return; }
+      if (t.hasAttribute("data-co-stay")) { co.classList.add("on"); if (co.querySelector("#dodo-inline-checkout")) return; if (lastUrl) openOverlay(lastUrl, RETURN_URL); return; }
+      if (t.hasAttribute("data-co-leave")) { co.classList.remove("on"); co.innerHTML = ""; open(); }
+    });
+  }
+  var lastUrl = "";
+  function showExit() {
+    ensureCo();
+    co.innerHTML = "<div class='md'><div class='ex'><h3>Leave the payment?</h3><p>Nothing has been charged. Your cart is saved on this device, so you can come back and pay any time.</p><div class='row'><button type='button' data-co-stay>Continue to payment</button><button type='button' class='cont' data-co-leave>Back to the cart</button></div></div></div>";
+    co.classList.add("on");
+  }
+  function money(v, cur) { try { if (typeof v !== "number") return ""; return new Intl.NumberFormat(undefined, { style: "currency", currency: cur || "INR" }).format(v / 100); } catch (e) { return ""; } }
+  function openOverlay(url, returnUrl) {
+    RETURN_URL = returnUrl || RETURN_URL; lastUrl = url;
+    var mode = /^https:\/\/test\./.test(url) ? "test" : "live";
+    function paint() {
+      ensureCo();
+      co.innerHTML = "<div class='md pay'><div class='top'><div class='brand'><button type='button' data-co-x aria-label='Close payment'>&times;</button>Paisa Samjho Raj</div><div class='steps'><span>Cart</span><span>&rsaquo;</span><b>Payment</b></div></div>" +
+        "<div class='frame'><div id='dodo-inline-checkout'></div></div><div class='bd' id='tsr-bd' hidden></div><p class='fine'>Items: " + items().map(function (id) { return esc(info(id).title); }).join(" &middot; ") + ". Secure payment by Dodo Payments. <a href='refund.html'>Refund policy</a></p></div>";
+      co.classList.add("on");
+    }
+    function go() {
+      try {
+        var D = window.DodoPaymentsCheckout && window.DodoPaymentsCheckout.DodoPayments; if (!D) throw new Error("sdk");
+        paint(); close();
+        if (!dodoInit || dodoMode !== mode) {
+          D.Initialize({ mode: mode, displayType: "inline", onEvent: function (ev) {
+            try {
+              var t = ev && ev.event_type || "";
+              if (t === "checkout.breakdown") { var m = ev.data && ev.data.message, bd = document.getElementById("tsr-bd"); if (m && bd) { var cur = m.currency || m.currencyCode, parts = [["Subtotal", m.subTotal], ["Tax", m.tax], ["Total", m.total]].filter(function (x) { return typeof x[1] === "number"; }); if (parts.length) { bd.hidden = false; bd.innerHTML = parts.map(function (x) { return "<div class='ln" + (x[0] === "Total" ? " big" : "") + "'><span>" + x[0] + "</span><span>" + money(x[1], cur) + "</span></div>"; }).join(""); } } }
+              else if (/succe|complet|paid/i.test(t) && !/fail|error|cancel/i.test(t)) { try { window.dispatchEvent(new CustomEvent("cart:paid")); } catch (e) {} clear(); if (RETURN_URL) setTimeout(function () { location.href = RETURN_URL; if (co) { co.classList.remove("on"); co.innerHTML = ""; } }, 600); }
+              else if (t === "checkout.error") { try { console.warn("Dodo checkout error", ev); } catch (e) {} }
+            } catch (e) {}
+          } });
+          dodoInit = true; dodoMode = mode;
+        }
+        D.Checkout.open({ checkoutUrl: url, elementId: "dodo-inline-checkout" }); return true;
+      } catch (e) { location.href = url; return false; }   // fallback: the normal Dodo page
+    }
+    if (window.DodoPaymentsCheckout) return go();
+    if (!dodoLoad) dodoLoad = new Promise(function (res, rej) { var sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/dodopayments-checkout@2.2.0/dist/index.js"; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+    dodoLoad.then(go, function () { location.href = url; });
+    return true;
+  }
+
   function checkout(opts) {
     opts = opts || {}; if (window.CART_LIVE === false) { open(); return Promise.resolve(false); } var a = items(); if (!a.length) { msg("Your cart is empty."); return Promise.resolve(false); }
     var u = user();
@@ -85,7 +153,7 @@
       body: JSON.stringify({ action: "checkout", items: a, email: u.email, return_url: opts.return_url || "https://www.paisasamjhoraj.com/#books/thanks" }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) {
-        if (x.ok && x.d.checkout_url) { try { window.dispatchEvent(new CustomEvent("cart:checkout")); } catch (e) {} location.href = x.d.checkout_url; return true; }
+        if (x.ok && x.d.checkout_url) { try { window.dispatchEvent(new CustomEvent("cart:checkout")); } catch (e) {} openOverlay(x.d.checkout_url, opts.return_url || "https://www.paisasamjhoraj.com/#books/thanks"); return true; }
         throw new Error(x.d && x.d.error || "failed");
       }).catch(function (e) {
         if (btn) { btn.disabled = false; btn.textContent = "Check out"; }
