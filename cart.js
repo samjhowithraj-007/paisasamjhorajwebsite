@@ -28,6 +28,10 @@
 
   /* ---- drawer + badge (Tech drawer layout, Paisa colours) ---- */
   var box, st;
+  function withAuto(c) {   // dark rules also apply when the visitor's system is dark and the site theme is not forced light
+    var m = c.match(/:root\[data-theme="dark"\][^{]*\{[^}]*\}/g) || [];
+    return c + "@media (prefers-color-scheme:dark){" + m.map(function (r) { return r.split(':root[data-theme="dark"]').join(':root:not([data-theme="light"])'); }).join("") + "}";
+  }
   function css() {
     if (st) return; st = document.createElement("style");
     st.textContent = ".tsr-cart-badge{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:#eca722;color:#2a1b00;font:700 12px/18px system-ui,sans-serif;text-align:center}.tsr-cart-badge:empty,.tsr-cart-badge[data-n=\"0\"]{display:none}" +
@@ -43,7 +47,7 @@
       ".tsr-cart .note{font-size:13px;color:#536459;margin:8px 0 0}.tsr-cart .go{display:block;width:100%;box-sizing:border-box;margin-top:12px;min-height:52px;line-height:52px;border-radius:14px;border:0;background:#104732;color:#fff!important;font:700 17px system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;padding:0 10px}.tsr-cart .go[disabled]{opacity:.6}.tsr-cart a.go{margin-top:8px;display:flex;align-items:center;justify-content:center;line-height:1.25;padding:10px}" +
       ".tsr-cart .trust{margin-top:12px;text-align:center;font-size:13px;color:#536459}.tsr-cart .empty{padding:40px 20px;text-align:center}.tsr-cart .empty a{color:#104732;font-weight:700}.tsr-cart .soon{margin:12px 0 0}" +
       ":root[data-theme=\"dark\"] .tsr-cart .pn{background:#101915;color:#e9f1ec}:root[data-theme=\"dark\"] .tsr-cart .hd,:root[data-theme=\"dark\"] .tsr-cart .row,:root[data-theme=\"dark\"] .tsr-cart .sum{border-color:#24332b}:root[data-theme=\"dark\"] .tsr-cart .strip{background:#16241d;color:#c9dacf}:root[data-theme=\"dark\"] .tsr-cart .strip b{color:#4ade80}:root[data-theme=\"dark\"] .tsr-cart .row img{background:#1d2c24}:root[data-theme=\"dark\"] .tsr-cart .go{background:#3ccf8e;color:#04140c!important}:root[data-theme=\"dark\"] .tsr-cart .note,:root[data-theme=\"dark\"] .tsr-cart .trust{color:#9fb1a7}:root[data-theme=\"dark\"] .tsr-cart .rm{color:#f87171}:root[data-theme=\"dark\"] .tsr-cart .empty a{color:#3ccf8e}";
-    document.head.appendChild(st);
+    st.textContent = withAuto(st.textContent); document.head.appendChild(st);
   }
   function ensure() {
     if (box) return; css(); box = document.createElement("div"); box.className = "tsr-cart"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Your cart");
@@ -87,7 +91,7 @@
       ".tsr-co .ex{padding:28px 22px 22px;text-align:center}.tsr-co .ex h3{margin:0 0 8px;font-size:20px;color:#153c2a}.tsr-co .ex p{margin:0 0 16px;color:#536459}" +
       ".tsr-co .row{display:grid;gap:10px}.tsr-co .row button{min-height:48px;border-radius:14px;border:1.5px solid #104732;background:#fff;color:#104732;font:700 16px system-ui,sans-serif;cursor:pointer}.tsr-co .row button.cont{background:#104732;color:#fff}" +
       ":root[data-theme=\"dark\"] .tsr-co .md{background:#101915;color:#e9f1ec}:root[data-theme=\"dark\"] .tsr-co .top{background:#16563d}:root[data-theme=\"dark\"] .tsr-co .bd{background:#16241d}:root[data-theme=\"dark\"] .tsr-co .ex h3{color:#e9f1ec}:root[data-theme=\"dark\"] .tsr-co .ex p,:root[data-theme=\"dark\"] .tsr-co .fine{color:#9fb1a7}:root[data-theme=\"dark\"] .tsr-co .row button{background:#101915;color:#3ccf8e;border-color:#3ccf8e}:root[data-theme=\"dark\"] .tsr-co .row button.cont{background:#3ccf8e;color:#04140c}";
-    document.head.appendChild(coSt);
+    coSt.textContent = withAuto(coSt.textContent); document.head.appendChild(coSt);
   }
   function ensureCo() {
     css(); coCss();
