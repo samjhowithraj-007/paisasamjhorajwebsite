@@ -980,16 +980,16 @@ function promo(here){
 }
 // ---------- Shop: Raj's paid templates (sold on Gumroad, which handles payment). Prices set in Gumroad on 20 Oct 2026. ----------
 const SHOP = [
-  { title:"Family Money Planner", sub:"Excel + Google Sheets", price:199, link:"https://samjhowithraj.gumroad.com/l/family-money-planner", cta:"Get the sheet", pose:"full",
+  { title:"Family Money Planner", cart:"paisa-planner", sub:"Excel + Google Sheets", price:199, link:"https://samjhowithraj.gumroad.com/l/family-money-planner", cta:"Get the sheet", pose:"full",
     tag:"Spreadsheet", text:"A one-file family money plan from the money book, with the same emergency-fund rule as this site.",
     points:["3 jars for your take-home pay, with a 50-30-20 check", "Yearly costs like Diwali and school fees as a monthly amount", "Emergency-fund target (4/6/9 months) and net worth", "Verma family example + a blank tab for yours"] },
-  { title:"Budget + EMI + Goals Tracker", sub:"Excel + Google Sheets", price:149, link:"https://samjhowithraj.gumroad.com/l/budget-emi-goals-tracker", cta:"Get the tracker", pose:"read",
+  { title:"Budget + EMI + Goals Tracker", cart:"paisa-tracker", sub:"Excel + Google Sheets", price:149, link:"https://samjhowithraj.gumroad.com/l/budget-emi-goals-tracker", cta:"Get the tracker", pose:"read",
     tag:"Spreadsheet", text:"Track your family budget, loans and goals in one sheet.",
     points:["Monthly budget, plan vs actual, for all 12 months", "The same 3 jars, with what's left over each month", "Loans and goals in the same file"] },
 ];
 // Money Book 1: free sample PDFs. BOOK.link = the Gumroad free-sample listing; set it only after Money PM confirms it is live
-const BOOK = { title:"Paisa Samjho: Salary se Savings tak", cover:"img/book/cover-en.jpg?v=3", coverHindi:"img/book/cover-hindi.jpg?v=1",
-  en:"books/paisa-samjho-sample-en.pdf", hindi:"books/paisa-samjho-sample-hindi.pdf", link:"https://samjhowithraj.gumroad.com/l/paisa-samjho-free-sample", fullCover:"img/book/full-en.jpg?v=3",
+const BOOK = { title:"Money Made Simple: From Salary to Savings", cover:"img/book/cover-en.jpg?v=4", coverHindi:"img/book/cover-hindi.jpg?v=2",
+  en:"books/paisa-samjho-sample-en.pdf", hindi:"books/paisa-samjho-sample-hindi.pdf", link:"https://samjhowithraj.gumroad.com/l/paisa-samjho-free-sample", fullCover:"img/book/full-en.jpg?v=4",
   // Price from Raj: ₹249 per edition (English, Hindi), plus tax at checkout. launchEnds is kept for old launch-week code paths only.
   launchEnds:"2026-11-18T23:59:00+05:30",
   buy:[{ label:"English", price:249, link:"#books/money-book-1" },
@@ -1049,7 +1049,7 @@ function shop(){
   <p class="disc" style="margin-top:18px">Payments are handled by Gumroad (you'll see the final price there, in your currency); we never see your card details. The book sample is a free PDF, no sign-up needed. The sheets are tools for learning and planning: they don't recommend any product and never promise returns.</p>`;
 }
 const PROMOS = [
-  { label:"New from Raj", title:"Out now: Paisa Samjho money book", text:"Salary se Savings tak with the Verma family and Gullak Bhai, in English and Hindi. ₹249 each. Read the first chapters free.", image:"img/book/book-3d-en.jpg?v=1", link:"#books", cta:"See the book" },
+  { label:"New from Raj", title:"Out now: Money Made Simple", text:"Money Made Simple with the Verma family and Gullak Bhai, in English and Hindi. ₹249 each. Read the first chapters free.", image:"img/book/book-3d-en.jpg?v=2", link:"#books", cta:"See the book" },
   { label:"From Raj", title:"Family Money Planner sheet · ₹199", text:"3 jars, a 50-30-20 check, your emergency-fund target and net worth in one Excel / Google Sheets file.", image:"img/gullak3d/full.webp", link:"#shop", cta:"See the sheet" },
   { label:"From Raj", title:"Money Plan Part 3 is live", text:"Zaroorat, shauk ya pressure? See how the Verma family sorts every rupee into needs, wants and social pressure.", image:"https://i.ytimg.com/vi/MIdN-dkg7vU/hqdefault.jpg", link:"https://youtu.be/MIdN-dkg7vU", cta:"Watch on YouTube" },
   { label:"From Raj", title:"Learning Python and AI?", text:"Python with Chai, a chatbot you build yourself and Agentic AI, free on our sister site.", image:"https://www.techsamjhoraj.com/media/python-7.jpg", link:"https://www.techsamjhoraj.com", cta:"Open techsamjhoraj.com" },
@@ -1847,8 +1847,8 @@ Object.assign(I18N, { // shop: one book card + sample reader + notify box (11 No
 "(festival budget, no-cost EMI check, card and UPI fraud rules) and new lessons.":["(tyohaar budget, no-cost EMI check, card aur UPI fraud rules) aur naye lessons.","(त्योहार बजट, नो-कॉस्ट EMI जाँच, कार्ड और UPI धोखाधड़ी के नियम) और नए पाठ।"]
 });
 Object.assign(I18N, { // sale day 11 Nov
-"New book":["Nayi book","नई किताब"],"New from Raj":["Raj ki nayi book","राज की नई किताब"],"Out now: Paisa Samjho money book":["Aa gayi: Paisa Samjho money book","आ गई: पैसा समझो मनी बुक"],
-"Salary se Savings tak with the Verma family and Gullak Bhai, in English and Hindi. ₹249 each. Read the first chapters free.":["Salary se Savings tak, Verma family aur Gullak Bhai ke saath, English aur Hindi mein. ₹249 har ek. Pehle chapters free padho.","सैलरी से सेविंग्स तक, वर्मा परिवार और गुल्लक भाई के साथ, अंग्रेज़ी और हिंदी में। ₹249 हर एक। शुरू के अध्याय मुफ़्त पढ़ें।"],
+"New book":["Nayi book","नई किताब"],"New from Raj":["Raj ki nayi book","राज की नई किताब"],"Out now: Money Made Simple":["Aa gayi: Paisa Samjho money book","आ गई: पैसा समझो मनी बुक"],
+"Money Made Simple with the Verma family and Gullak Bhai, in English and Hindi. ₹249 each. Read the first chapters free.":["Salary se Savings tak, Verma family aur Gullak Bhai ke saath, English aur Hindi mein. ₹249 har ek. Pehle chapters free padho.","सैलरी से सेविंग्स तक, वर्मा परिवार और गुल्लक भाई के साथ, अंग्रेज़ी और हिंदी में। ₹249 हर एक। शुरू के अध्याय मुफ़्त पढ़ें।"],
 "See the book":["Book dekho","किताब देखें"],"Payment on Gumroad. Financial education, advice nahi. No product tips and no promised returns.":["Payment Gumroad par. Financial education, advice nahi. Na product tips, na promised returns.","भुगतान Gumroad पर। वित्तीय शिक्षा, सलाह नहीं। न प्रोडक्ट टिप्स, न रिटर्न का वादा।"],"See the book →":["Book dekho →","किताब देखें →"],
 
 "Payment on Gumroad.":["Payment Gumroad par.","भुगतान Gumroad पर।"]
@@ -2067,7 +2067,7 @@ askRaj({
     [["python", "coding", "tech", "ai", "chatbot"], { text: "Tech lessons live on our sister site 🤖 <a href=\"https://www.techsamjhoraj.com\" target=\"_blank\" rel=\"noopener\">techsamjhoraj.com</a>: Python with Chai, an AI chatbot course and Agentic AI.", chips: ["Where do I start?"] }],
     [["install", "app", "download", "home screen"], { text: "Tap the <b>Install</b> button at the top right to add Paisa Samjho Raj to your phone or computer like an app. 📲", chips: ["Where do I start?"] }],
     [["email", "notify", "subscribe", "newsletter", "update"], { text: "Use the <b>Get new lessons by email</b> box on the home page or at the end of any lesson. One short email per new lesson or episode; unsubscribe any time. 📬", chips: ["Where do I start?"] }],
-    [["book", "books", "read", "reading"], { text: "📗 Raj's own money book <b>Paisa Samjho: Salary se Savings tak</b> is out now in English and Hindi (PDF): ₹249 each. Buy it or read the free sample (chapters 1 to 3) in the <a href=\"#books\">Books</a> store. Financial education, not advice. 📚 Recommended money books are on the <a href=\"#learn\">Learn</a> page (scroll to the bottom). They are for learning, not advice.", chips: ["Where do I start?", "Index funds"] }],
+    [["book", "books", "read", "reading"], { text: "📗 Raj's own money book <b>Money Made Simple: From Salary to Savings</b> is out now in English and Hindi (PDF): ₹249 each. Buy it or read the free sample (chapters 1 to 3) in the <a href=\"#books\">Books</a> store. Financial education, not advice. 📚 Recommended money books are on the <a href=\"#learn\">Learn</a> page (scroll to the bottom). They are for learning, not advice.", chips: ["Where do I start?", "Index funds"] }],
     [["menu"], { text: "☕ Aaj ka menu: " + LESSONS.length + " lessons, " + CALCS.length + " calculators, 1 Money Planner and " + EPISODES.length + " video episodes. Kya lenge?", chips: ["Where do I start?", "Calculators", "Money Planner"] }],
     [["contact", "question", "help", "raj", "mail"], { text: "Write to <b>samjhowithraj@gmail.com</b> with your question or an idea for the next episode. 🙂 (Questions may be answered in a video, without your name.)", chips: ["Where do I start?"] }],
     [["thank", "thanks", "shukriya", "dhanyavad", "nice", "great"], { text: "Shukriya! ☕ Ek aur sawaal?", chips: ["SIP", "Emergency fund", "Money Planner"] }],

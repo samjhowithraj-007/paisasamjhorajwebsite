@@ -5,9 +5,11 @@
 (function () {
   var WORKER = window.CART_WORKER || "https://naukri-saathi.techsamjhoraj.workers.dev", KEY = "psr-cart";   // CART_WORKER is only set on local test pages
   var PRODUCTS = window.CART_PRODUCTS = window.CART_PRODUCTS || [
-    { id: "paisa-book-1-en", title: "Paisa Samjho: Salary se Savings tak (Money Book 1, English PDF)", price: 249, cover: "img/book/cover-en.jpg?v=3" },
-    { id: "money-bundle", title: "Paisa Samjho: Salary se Savings tak (Money Book 1, English + Hindi PDF)", price: 399, cover: "img/book/book-3d-en.jpg?v=1" },
-    { id: "paisa-book-1-hi", title: "Paisa Samjho: Salary se Savings tak (Money Book 1, Hindi PDF)", price: 249, cover: "img/book/cover-hindi.jpg?v=1" }
+    { id: "paisa-book-1-en", title: "Money Made Simple: From Salary to Savings (English PDF)", price: 249, cover: "img/book/cover-en.jpg?v=4" },
+    { id: "money-bundle", title: "Money Made Simple + Paisa Samjho (English + Hindi PDF)", price: 399, cover: "img/book/book-3d-en.jpg?v=2" },
+    { id: "paisa-planner", title: "Family Money Planner (Excel + Google Sheets)", price: 199, cover: "img/gullak3d/full.webp" },
+    { id: "paisa-tracker", title: "Budget + EMI + Goals Tracker (Excel + Google Sheets)", price: 149, cover: "img/gullak3d/read.webp" },
+    { id: "paisa-book-1-hi", title: "Paisa Samjho, Hindi edition (PDF)", price: 249, cover: "img/book/cover-hindi.jpg?v=2" }
   ];
   var ALIAS = {};
   function norm(id) { id = String(id || ""); return ALIAS[id] || id; }
