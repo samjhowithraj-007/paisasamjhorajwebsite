@@ -202,3 +202,5 @@ body:has(.bk) header{position:static!important}
 /* product page: lift Ask Gullak above the sticky buy bar */
 body:has(.pp-bar) .cb-fab{z-index:50;bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
 @media(min-width:761px){body:has(.pp-bar) .cb-fab{bottom:84px!important}}
+
+.hm-art.hm-pic{min-height:0;aspect-ratio:4/3;background:none;border-radius:28px;box-shadow:0 16px 40px rgba(21,60,42,.14)}.hm-art.hm-pic img{position:static;display:block;width:100%;height:100%;object-fit:cover;filter:none;border-radius:0}
