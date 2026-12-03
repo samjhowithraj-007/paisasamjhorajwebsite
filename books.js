@@ -152,8 +152,9 @@
     const u = user();
     if (u) return `<div class="page-head"><div><div class="eyebrow">Account</div><h1>You're logged in</h1><p class="lead">As <b>${esc(u.email)}</b>.</p></div></div><p><a class="btn cta" href="#books">Go to the books</a> <a class="btn" href="#account">Account</a></p>`;
     setTimeout(() => wireLogin(q));
-    return `<div class="bk-login item"><div class="eyebrow">Register or log in</div><h1>Register or log in with your email</h1>
-      <p>New here or coming back, it works the same: we send a 6-digit code to your email. No password needed.</p>
+    const fromCart = /(^|&)next=cart/.test(q || "");
+    return `<div class="bk-login item">${fromCart ? `<div class="bk-banner" role="status"><b>Log in or create your account to check out.</b> Your cart is saved.</div>` : ""}<div class="eyebrow">Register or log in</div><h1>Register or log in with your email</h1>
+      <p>New here? Enter your email and we will create your account. Coming back? It works the same: we send a 6-digit code to your email. No password needed.</p>
       <form id="bk-l1"><label>Email<input id="bk-em" type="email" required maxlength="80" autocomplete="email" placeholder="you@example.com"></label><button class="btn cta" type="submit">Send the code</button></form>
       <form id="bk-l2" hidden><p id="bk-sent"></p><label>6-digit code<input id="bk-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><button class="btn cta" type="submit">Log in</button> <button class="btn ghost sm" type="button" id="bk-re">Send a new code</button></form>
       <p class="bk-err" id="bk-err" role="alert"></p>
@@ -168,7 +169,7 @@
     f2.addEventListener("submit", async e => {
       e.preventDefault(); const b = f2.querySelector("button[type=submit]"); b.disabled = true; err.textContent = "";
       try { const j = await sb("verify", { type: "email", email, token: document.getElementById("bk-code").value.trim() }); put(K_SESS, { at: j.access_token, exp: j.expires_at }); put(K_USER, { email });
-        if (/(^|&)next=cart/.test(q || "")) { location.hash = "#books"; setTimeout(() => window.Cart && Cart.open(), 300); } else if (/(^|&)next=my-products/.test(q || "")) location.hash = "#my-products"; else location.hash = "#books"; }
+        if (/(^|&)next=cart/.test(q || "")) { location.hash = "#books"; try { window.scrollTo(0, 0); } catch (e) {} setTimeout(() => window.Cart && Cart.open(), 350); } else if (/(^|&)next=my-products/.test(q || "")) location.hash = "#my-products"; else location.hash = "#books"; }
       catch (x) { err.textContent = x.message; b.disabled = false; }
     });
   }
