@@ -67,7 +67,7 @@
         "<p class='note'>Plus tax. The final amount is shown on the " + (off ? "payment page" : "secure Dodo Payments page") + ".</p>" +
         (off
           ? "<p class='soon'><b>Checkout on this site opens soon.</b></p>"
-          : "<button type='button' class='go' data-go>Check out</button><p class='trust'>Secure payment by Dodo Payments</p>") + "<p class='note' id='tsrCartMsg' aria-live='polite'></p></div>"
+          : "<button type='button' class='go' data-go>" + (user() ? "Check out" : "Log in to check out") + "</button>" + (user() ? "" : "<p class='note'>A free login with a 6-digit code sent to your email, no password. You come back here to finish paying.</p>") + "<p class='trust'>Secure payment by Dodo Payments</p>") + "<p class='note' id='tsrCartMsg' aria-live='polite'></p></div>"
         : "<div class='empty'><p>Your cart is empty.</p><p><a href='#books' data-close>See the books</a></p></div>");
     p.onclick = function (e) {
       var t = e.target; if (t.hasAttribute("data-close")) close(); var r = t.getAttribute("data-rm"); if (r) remove(r); if (t.hasAttribute("data-go")) checkout();
@@ -153,7 +153,8 @@
     var u = user();
     if (!u) {   // log in first, so the key email is a verified one
       var ok = true; try { ok = window.dispatchEvent(new CustomEvent("cart:login", { cancelable: true })); } catch (e) {}
-      if (ok) location.href = "/#login?next=cart"; else close();
+      close(); try { if (co) { co.classList.remove("on"); co.innerHTML = ""; } } catch (e) {}   // never leave the cart panel on top of the login page (it looked dead on phones)
+      if (ok) { try { window.scrollTo(0, 0); } catch (e) {} location.hash = "#login?next=cart"; }
       return Promise.resolve(false);
     }
     var btn = box && box.querySelector("[data-go]"); if (btn) { btn.disabled = true; btn.textContent = "Opening payment..."; }
