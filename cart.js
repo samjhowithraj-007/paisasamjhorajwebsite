@@ -113,8 +113,10 @@
     co.classList.add("on");
   }
   function money(v, cur) { try { if (typeof v !== "number") return ""; return new Intl.NumberFormat(undefined, { style: "currency", currency: cur || "INR" }).format(v / 100); } catch (e) { return ""; } }
+  var INLINE_CHECKOUT = false;   // 3 Dec: same as the Tech site. The in-page Dodo frame was never test-bought; the full-page checkout reliably comes back to the return URL with payment_id and status on laptop, PC and phone, so use it. Set true only after a real test purchase.
   function openOverlay(url, returnUrl) {
     RETURN_URL = returnUrl || RETURN_URL; lastUrl = url;
+    if (!INLINE_CHECKOUT) { location.href = url; return true; }
     var mode = /^https:\/\/test\./.test(url) ? "test" : "live";
     function paint() {
       ensureCo();
@@ -156,10 +158,10 @@
     }
     var btn = box && box.querySelector("[data-go]"); if (btn) { btn.disabled = true; btn.textContent = "Opening payment..."; }
     return fetch(WORKER, { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ action: "checkout", items: a, email: u.email, return_url: opts.return_url || "https://www.paisasamjhoraj.com/#books/thanks" }) })
+      body: JSON.stringify({ action: "checkout", items: a, email: u.email, return_url: opts.return_url || "https://www.paisasamjhoraj.com/#thanks" }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) {
-        if (x.ok && x.d.checkout_url) { try { window.dispatchEvent(new CustomEvent("cart:checkout")); } catch (e) {} openOverlay(x.d.checkout_url, opts.return_url || "https://www.paisasamjhoraj.com/#books/thanks"); return true; }
+        if (x.ok && x.d.checkout_url) { try { window.dispatchEvent(new CustomEvent("cart:checkout")); } catch (e) {} openOverlay(x.d.checkout_url, opts.return_url || "https://www.paisasamjhoraj.com/#thanks"); return true; }
         throw new Error(x.d && x.d.error || "failed");
       }).catch(function (e) {
         if (btn) { btn.disabled = false; btn.textContent = "Check out"; }
@@ -168,7 +170,7 @@
       });
   }
 
-  window.Cart = { add: add, remove: remove, items: items, count: function () { return items().length; }, clear: clear, open: open, close: close, checkout: checkout, total: total, info: info, products: PRODUCTS };
+  window.Cart = { worker: WORKER, add: add, remove: remove, items: items, count: function () { return items().length; }, clear: clear, open: open, close: close, checkout: checkout, total: total, info: info, products: PRODUCTS };
   document.addEventListener("DOMContentLoaded", function () { badge(); });
   window.addEventListener("storage", function (e) { if (e.key === KEY) fire(); });
   badge();

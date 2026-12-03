@@ -1102,6 +1102,7 @@ function privacy(){
 }
 
 function render(){
+  if (/[?&]payment_id=/.test(location.search) && !location.hash) { try { history.replaceState(null, "", location.pathname + location.search + "#thanks"); } catch (e) {} }   // Dodo adds payment_id to the return URL: show Payment received
   const [h, q] = (location.hash || "#home").slice(1).split("?"), [p, id] = h.split("/");
   let tab = p, html, title = window.PSR_TITLE || "SIP, EMI and Budget Calculators in Hindi and English | Paisa Samjho Raj";
   if (p === "learn" && id && findLesson(id)) { const l = findLesson(id); html = lessonView(l); title = `${l.title} · Paisa Samjho Raj`; }
@@ -1113,7 +1114,7 @@ function render(){
   else if (p === "planner" || p === "tracker") { html = tracker(); tab = "planner"; title = "Money Planner · Paisa Samjho Raj"; }
   else if (p === "series") html = series();
   else if (p === "about") html = about();
-  else if ((p === "shop" || p === "books" || p === "login" || p === "account") && window.PSRBOOKS) { const r = PSRBOOKS.route(p === "shop" ? "books" : p, id, q); html = r.html; title = r.title; tab = "shop"; }
+  else if ((p === "shop" || p === "books" || p === "login" || p === "account" || p === "thanks" || p === "my-products" || p === "my-books") && window.PSRBOOKS) { const r = PSRBOOKS.route(p === "shop" ? "books" : p, id, q); html = r.html; title = r.title; tab = "shop"; }
   else if (p === "shop") { html = shop(); title = "Shop · Paisa Samjho Raj"; }
   else if (p === "privacy") { html = privacy(); title = "Privacy · Paisa Samjho Raj"; }
   else if (p === "site-index") { html = '<pre id="site-index"></pre>'; setTimeout(() => { document.getElementById("site-index").textContent = JSON.stringify(siteIndex(), null, 1); }); }

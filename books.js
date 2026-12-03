@@ -168,14 +168,14 @@
     f2.addEventListener("submit", async e => {
       e.preventDefault(); const b = f2.querySelector("button[type=submit]"); b.disabled = true; err.textContent = "";
       try { const j = await sb("verify", { type: "email", email, token: document.getElementById("bk-code").value.trim() }); put(K_SESS, { at: j.access_token, exp: j.expires_at }); put(K_USER, { email });
-        if (/(^|&)next=cart/.test(q || "")) { location.hash = "#books"; setTimeout(() => window.Cart && Cart.open(), 300); } else location.hash = "#books"; }
+        if (/(^|&)next=cart/.test(q || "")) { location.hash = "#books"; setTimeout(() => window.Cart && Cart.open(), 300); } else if (/(^|&)next=my-products/.test(q || "")) location.hash = "#my-products"; else location.hash = "#books"; }
       catch (x) { err.textContent = x.message; b.disabled = false; }
     });
   }
   function account() {
     const u = user(); if (!u) { setTimeout(() => { location.hash = "#login"; }); return ""; }
     return `<div class="page-head"><div><div class="eyebrow">Account</div><h1>Your account</h1><p class="lead">Logged in as <b>${esc(u.email)}</b>.</p></div></div>
-      <div class="item"><h3>Your books</h3><p>Your download links come by email from Dodo Payments after each purchase. Lost one? <a href="contact.html">Write to us</a> with this email and we'll send it again.</p></div>
+      <div class="item"><h3>My Products</h3><p>Everything you bought with this email, with a Download button for each. Dodo Payments also emails a receipt after each purchase.</p><p><a class="btn cta" href="#my-products">Open My Products</a></p></div>
       <p style="margin-top:14px"><a class="btn" href="#books">Books</a> <button class="btn ghost" type="button" data-bk-logout>Log out</button></p>`;
   }
 
@@ -221,7 +221,7 @@
 
   /* ---- header: Register / log in + cart, on every page (desktop bar and phone title bar) ---- */
   function header() {
-    const u = user(), acct = u ? `<a class="hdr-acct" href="#account" title="${esc(u.email)}">👤 <span>Account</span></a>` : `<a class="hdr-acct" href="#login"><span>Register / Log in</span></a>`;
+    const u = user(), acct = u ? `<a class="hdr-acct" href="#my-products" title="${esc(u.email)}">👤 <span>My Products</span></a>` : `<a class="hdr-acct" href="#login"><span>Register / Log in</span></a>`;
     const cart = `<button type="button" class="hdr-cart" data-bk-open aria-label="Cart">🛒<span data-cart-count></span></button>`;
     document.querySelectorAll(".bar-right, .app-title").forEach(el => {
       let h = el.querySelector(":scope > .hdr-acts"); if (!h) { h = document.createElement("div"); h.className = "hdr-acts"; el.classList.contains("app-title") ? el.querySelector("details").before(h) : el.prepend(h); }
@@ -234,12 +234,111 @@
   addEventListener("hashchange", () => setTimeout(header));
   addEventListener("cart:change", header);
 
+
+  /* ---- Payment received + My Products (Dec 2026). Same Worker contract as the Tech site: POST {action:"purchases", token} -> {email, purchases:[{payment_id, cart_id, title, date, status}]};
+     POST {action:"download", token, payment_id, cart_id} -> {url, files:[{name,url,kind}]} (fresh short-lived link, fetched on click, never stored); POST {action:"payment", payment_id} -> {status, cart_ids, titles}.
+     Nothing is shown that the Worker does not return. A logged-out visitor sees only the login prompt. ---- */
+  const WORKER = () => (window.Cart && Cart.worker) || window.CART_WORKER || "https://naukri-saathi.techsamjhoraj.workers.dev";
+  const tokenNow = () => { const s = get(K_SESS, null); return s && s.at && (!s.exp || s.exp * 1000 > Date.now()) ? s.at : ""; };
+  const post = (body, ms) => {
+    const ac = typeof AbortController === "function" ? new AbortController() : null, t = ac ? setTimeout(() => ac.abort(), ms || 20000) : 0;
+    return fetch(WORKER(), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: ac ? ac.signal : undefined })
+      .finally(() => clearTimeout(t)).then(r => r.json().catch(() => ({})).then(d => { if (!r.ok) { const e = new Error("x" + r.status); e.status = r.status; e.data = d; throw e; } return d; }));
+  };
+  const okStatus = s => /^(paid|succe|complet)/i.test(String(s || ""));
+  const MAIL = subject => `mailto:samjhowithraj@gmail.com?subject=${encodeURIComponent(subject)}`;
+  const isLab = f => f && (f.kind === "labs" || (f.kind !== "book" && /lab|\.zip/i.test(f.name || "")));
+
+  function myProductsHtml(embedded) {
+    return `<div class="mp${embedded ? " mp-emb" : ""}" id="${embedded ? "mp-emb" : "mp-root"}"><div class="bk-card mp-card"><p>Loading your products…</p></div></div>`;
+  }
+  function fillMyProducts(embedded) {
+    const root = document.getElementById(embedded ? "mp-emb" : "mp-root"); if (!root) return;
+    const u = user(), tok = tokenNow();
+    const wrap = h => { root.innerHTML = h; };
+    const loginBox = why => {
+      wrap(`<div class="bk-card mp-card"><h2>Log in to see your products</h2><p>${why || "Your purchases are linked to your login email."} Log in with the 6-digit code we email you.</p><a class="bk-btn pri" href="#login?next=my-products">Log in</a></div>`);
+    };
+    if (!u || !tok) { loginBox(u ? "Your login has expired." : ""); return; }
+    post({ action: "purchases", token: tok }).then(d => {
+      const list = Array.isArray(d && d.purchases) ? d.purchases : [], em = (d && d.email) || u.email;
+      if (!list.length) { wrap(`<div class="bk-card mp-card"><h2>No products on this email yet</h2><p>Logged in as <b>${esc(em)}</b>. Bought with another email? <a href="${MAIL("My products")}">Write to us</a> with that email and we will help.</p><a class="bk-btn" href="#books">Browse the books</a></div>`); return; }
+      try { if (window.Cart && Cart.remove) list.forEach(x => { if (okStatus(x.status)) { Cart.remove(x.cart_id); if (x.cart_id === "money-bundle") { Cart.remove("paisa-book-1-en"); Cart.remove("paisa-book-1-hi"); } } }); } catch (e) {}
+      const cards = list.map(x => {
+        const when = x.date ? new Date(x.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "", st = String(x.status || "").toLowerCase();
+        const ok = okStatus(st), stt = ok ? "Paid" : st === "refunded" ? "Refunded" : st === "disputed" ? "Under review" : (x.status || "Status unknown");
+        const i = (window.Cart && Cart.info && Cart.info(x.cart_id)) || {}, title = x.title || i.title || x.cart_id;
+        const off = st === "refunded" ? "This purchase was refunded, so the download is turned off." : st === "disputed" ? "This payment is under review, so the download is turned off for now. Write to us if you think this is a mistake." : "";
+        return `<article class="bk-card mp-card mp-item">${i.cover ? `<img src="${esc(i.cover)}" alt="" width="72" height="96" loading="lazy">` : ""}<div class="mp-main"><h2>${esc(title)}</h2><p class="mp-meta">${when ? "Bought " + esc(when) + " · " : ""}<span class="mp-st${ok ? " ok" : ""}">${esc(stt)}</span></p>
+          ${ok ? `<div class="bk-btns"><button type="button" class="bk-btn pri" data-mp-dl data-pay="${esc(x.payment_id)}" data-item="${esc(x.cart_id)}">Download</button><button type="button" class="bk-btn" data-mp-open data-pay="${esc(x.payment_id)}" data-item="${esc(x.cart_id)}">Open the file</button></div>` : `<p class="bk-note">${esc(off)}</p>`}
+          <p class="bk-note" data-mp-msg>${ok ? `The download link is also in the receipt email from Dodo Payments, sent to ${esc(em)} (check Spam too).` : ""}</p><div class="mp-files" data-mp-files></div></div></article>`;
+      }).join("");
+      wrap(`<p class="mp-who">Logged in as <b>${esc(em)}</b>. Only purchases made with this email are shown.</p>${cards}<p class="bk-note">Missing a product? Bought on another email? <a href="${MAIL("My products")}">Contact us</a>.</p>`);
+    }).catch(err => {
+      if (err && err.status === 401) { put(K_SESS, null); loginBox("Your login has expired."); return; }
+      wrap(`<div class="bk-card mp-card"><h2>Your products will appear here shortly</h2><p>We are still setting up this page. Your payment is not affected: Dodo Payments emailed your receipt and download link to <b>${esc(u.email)}</b> (check Spam and Promotions too). Please check back soon, or <a href="${MAIL("My products")}">write to us</a> and we will help.</p></div>`);
+    });
+  }
+  function myProducts() { document.title = "My Products · Paisa Samjho Raj"; setTimeout(() => fillMyProducts(false)); return `<div class="bk"><p class="bk-note"><a class="bk-link" href="#books">← All books</a></p><h1>My Products</h1>${myProductsHtml(false)}</div>`; }
+
+  function thanksPage(q) {
+    const u = user(), em = u && u.email ? `<b>${esc(u.email)}</b>` : "the email you used at checkout";
+    const p = new URLSearchParams(location.search + (q ? "&" + q : "")), st = (p.get("status") || "").toLowerCase(), pid = p.get("payment_id") || "";
+    const ok = /succe|paid|complet/.test(st) && !/fail|cancel|error/.test(st), bad = !!st && !ok;
+    if (ok) setTimeout(() => { try { window.Cart && Cart.clear(); } catch (e) {} }, 1500);
+    setTimeout(() => {
+      if (!bad) fillMyProducts(true);
+      if (pid) post({ action: "payment", payment_id: pid }).then(d => { const el = document.getElementById("th-items"); if (el && d && Array.isArray(d.titles) && d.titles.length) el.innerHTML = "You bought: <b>" + d.titles.map(esc).join(", ") + "</b>"; }).catch(() => {});
+    }, 700);
+    const head = ok ? "Payment received" : bad ? "Payment not completed" : "Thank you";
+    const lead = ok ? "Thank you! Your payment went through." : bad ? `Dodo Payments says this payment was not completed (status: ${esc(st)}). Check your bank or UPI app. If money was taken, write to us with the reference below.` : "If your payment went through, your products are below in a minute.";
+    document.title = head + " · Paisa Samjho Raj";
+    return `<div class="bk"><section class="bk-card mp-card mp-thanks"><h1>${head}</h1><p>${lead}</p>
+      ${bad ? "" : `<p>Your files appear in <b>My Products</b> on this page and every time you log in with ${em}. Dodo Payments also sends a receipt to ${em} (check Spam and Promotions too).</p>`}
+      <p id="th-items"></p>${pid ? `<p class="bk-note">Payment reference: <b style="user-select:all">${esc(pid)}</b></p>` : ""}</section>
+      ${bad ? "" : `<h2>My Products</h2>${myProductsHtml(true)}`}
+      <p class="bk-note">Not seeing your product after 15 minutes? <a href="${MAIL("My product download" + (pid ? " " + pid : ""))}">Write to us</a> with the email you paid with${pid ? " and the reference above" : ""}, and we will send it to you.</p>
+      <div class="bk-btns"><a class="bk-btn pri" href="#my-products">Open My Products</a><a class="bk-btn" href="#books">Back to the books</a></div></div>`;
+  }
+
+  /* downloads: one click fetches a fresh link; several files (the bundle) are listed under the card */
+  document.addEventListener("click", e => {
+    const dl = e.target.closest("[data-mp-dl]"), op = e.target.closest("[data-mp-open]"), b = dl || op; if (!b || b.disabled) return;
+    const main = b.closest(".mp-main"), msg = main && main.querySelector("[data-mp-msg]"), list = main && main.querySelector("[data-mp-files]"), tok = tokenNow(), t0 = b.textContent;
+    if (!tok) { if (msg) msg.innerHTML = "Your login has expired. <a href=\"#login?next=my-products\">Log in again</a>, then tap the button."; return; }
+    const w = op ? window.open("", "_blank") : null;
+    b.disabled = true; b.textContent = "Getting your link…"; if (msg) msg.textContent = "Getting a fresh link for you…"; if (list) list.innerHTML = "";
+    const slow = setTimeout(() => { if (msg && b.disabled) msg.textContent = "This is taking a little longer than usual. Please wait a moment…"; }, 6000);
+    post({ action: "download", token: tok, payment_id: b.dataset.pay, cart_id: b.dataset.item, item: b.dataset.item }, 25000).then(r => {
+      clearTimeout(slow); b.disabled = false; b.textContent = t0;
+      const files = (Array.isArray(r && r.files) ? r.files.filter(f => f && f.url) : []).filter(f => !isLab(f) || true);
+      if (!files.length && !(r && r.url)) throw new Error("nourl");
+      const all = files.length ? files : [{ name: "Your file", url: r.url }];
+      if (all.length > 1) {
+        try { if (w) w.close(); } catch (x) {}
+        if (msg) msg.textContent = "Your files are ready. Tap each one:";
+        if (list) list.innerHTML = all.map(f => `<p><a class="bk-btn" href="${esc(f.url)}" rel="noopener"${op ? ' target="_blank"' : ""}>${esc(f.name || "Download")}</a></p>`).join("");
+        return;
+      }
+      const u = all[0].url;
+      if (msg) msg.textContent = op ? "Your file is opening in a new tab. If it does not, tap Download." : "Your download is starting. If nothing happens, tap Download again.";
+      if (op) { if (w) { try { w.location = u; } catch (x) { location.href = u; } } else location.href = u; } else location.href = u;
+    }).catch(err => {
+      clearTimeout(slow); try { if (w) w.close(); } catch (x) {} b.disabled = false; b.textContent = t0;
+      const st = err && err.status;
+      if (!msg) return;
+      msg.innerHTML = st === 401 ? "Your login has expired. <a href=\"#login?next=my-products\">Log in again</a>, then tap the button." : st === 403 ? "This purchase was refunded or is under review, so the download is turned off. Write to us if you think this is a mistake." : st === 404 ? "We could not find this purchase on your login email. Write to us and we will help." : st === 502 ? "The link is not available just yet. Please use the link in the receipt email from Dodo Payments, or try again in a few minutes." : "We could not get your file just yet. Please try again in a moment.";
+    });
+  });
+
   window.PSRBOOKS = {
     books: BOOKS, user,
     route(p, id, q) {
+      if (p === "thanks") return { html: thanksPage(q), title: "Payment received · Paisa Samjho Raj" };
+      if (p === "my-products" || p === "my-books") return { html: myProducts(), title: "My Products · Paisa Samjho Raj" };
       if (p === "login") return { html: login(q), title: "Register or log in · Paisa Samjho Raj" };
       if (p === "account") return { html: account(), title: "Account · Paisa Samjho Raj" };
-      if (id === "thanks") return { html: thanks(), title: "Thank you · Paisa Samjho Raj" };
+      if (id === "thanks") return { html: thanksPage(q), title: "Payment received · Paisa Samjho Raj" };
       const b = id && find(id);
       if (b) return { html: page(b), title: `${b.title} · Paisa Samjho Raj` };
       return { html: store(), title: "Money books by Raj · Paisa Samjho Raj" };
