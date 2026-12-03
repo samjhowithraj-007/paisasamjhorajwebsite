@@ -154,7 +154,7 @@
     if (!u) {   // log in first, so the key email is a verified one
       var ok = true; try { ok = window.dispatchEvent(new CustomEvent("cart:login", { cancelable: true })); } catch (e) {}
       close(); try { if (co) { co.classList.remove("on"); co.innerHTML = ""; } } catch (e) {}   // never leave the cart panel on top of the login page (it looked dead on phones)
-      if (ok) { try { window.scrollTo(0, 0); } catch (e) {} location.hash = "#login?next=cart"; }
+      if (ok) { try { var cur = location.hash || "#books"; if (!/^#(login|account)/.test(cur)) sessionStorage.setItem("psr-return", cur); } catch (e) {} try { window.scrollTo(0, 0); } catch (e) {} location.hash = "#login?next=cart"; }
       return Promise.resolve(false);
     }
     var btn = box && box.querySelector("[data-go]"); if (btn) { btn.disabled = true; btn.textContent = "Opening payment..."; }

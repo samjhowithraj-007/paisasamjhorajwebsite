@@ -169,7 +169,7 @@
     f2.addEventListener("submit", async e => {
       e.preventDefault(); const b = f2.querySelector("button[type=submit]"); b.disabled = true; err.textContent = "";
       try { const j = await sb("verify", { type: "email", email, token: document.getElementById("bk-code").value.trim() }); put(K_SESS, { at: j.access_token, exp: j.expires_at }); put(K_USER, { email });
-        if (/(^|&)next=cart/.test(q || "")) { location.hash = "#books"; try { window.scrollTo(0, 0); } catch (e) {} setTimeout(() => window.Cart && Cart.open(), 350); } else if (/(^|&)next=my-products/.test(q || "")) location.hash = "#my-products"; else location.hash = "#books"; }
+        if (/(^|&)next=cart/.test(q || "")) { let back = "#books"; try { back = sessionStorage.getItem("psr-return") || back; sessionStorage.removeItem("psr-return"); } catch (e) {} if (!/^#[a-z]/i.test(back) || /^#(login|account)/.test(back)) back = "#books"; location.hash = back; try { window.scrollTo(0, 0); } catch (e) {} setTimeout(() => window.Cart && Cart.open(), 700); } else if (/(^|&)next=my-products/.test(q || "")) location.hash = "#my-products"; else location.hash = "#books"; }
       catch (x) { err.textContent = x.message; b.disabled = false; }
     });
   }
@@ -295,10 +295,10 @@
     const lead = ok ? "Thank you! Your payment went through." : bad ? `Dodo Payments says this payment was not completed (status: ${esc(st)}). Check your bank or UPI app. If money was taken, write to us with the reference below.` : "If your payment went through, your products are below in a minute.";
     document.title = head + " · Paisa Samjho Raj";
     return `<div class="bk"><section class="bk-card mp-card mp-thanks"><h1>${head}</h1><p>${lead}</p>
-      ${bad ? "" : `<p>Your files appear in <b>My Products</b> on this page and every time you log in with ${em}. Dodo Payments also sends a receipt to ${em} (check Spam and Promotions too).</p>`}
+      ${bad ? "" : `<p><b>Payment done.</b> Dodo emails your receipt and download link to ${em}. No email in 10 minutes? Contact us at <a href="mailto:samjhowithraj@gmail.com?subject=My%20product%20download">samjhowithraj@gmail.com</a>. You can also download your files below, and every time you log in with ${em}. (Check Spam and Promotions too.)</p>`}
       <p id="th-items"></p>${pid ? `<p class="bk-note">Payment reference: <b style="user-select:all">${esc(pid)}</b></p>` : ""}</section>
       ${bad ? "" : `<h2>My Products</h2>${myProductsHtml(true)}`}
-      <p class="bk-note">Not seeing your product after 15 minutes? <a href="${MAIL("My product download" + (pid ? " " + pid : ""))}">Write to us</a> with the email you paid with${pid ? " and the reference above" : ""}, and we will send it to you.</p>
+      <p class="bk-note">No email in 10 minutes? Contact us at <a href="${MAIL("My product download" + (pid ? " " + pid : ""))}">samjhowithraj@gmail.com</a> with the email you paid with${pid ? " and the reference above" : ""}, and we will send it to you.</p>
       <div class="bk-btns"><a class="bk-btn pri" href="#my-products">Open My Products</a><a class="bk-btn" href="#books">Back to the books</a></div></div>`;
   }
 
