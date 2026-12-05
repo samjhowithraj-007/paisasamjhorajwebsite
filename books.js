@@ -246,6 +246,8 @@
     return fetch(WORKER(), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: ac ? ac.signal : undefined })
       .finally(() => clearTimeout(t)).then(r => r.json().catch(() => ({})).then(d => { if (!r.ok) { const e = new Error("x" + r.status); e.status = r.status; e.data = d; throw e; } return d; }));
   };
+  const PAISA_IDS = ["paisa-book-1-en", "paisa-book-1-hi", "money-bundle", "paisa-tracker", "paisa-planner"];   // this site shows ONLY Paisa Samjho Raj products; the same login also owns Tech and Dada products, which are never listed here
+  const isPaisa = id => PAISA_IDS.indexOf(String(id || "")) >= 0;
   const okStatus = s => /^(paid|succe|complet)/i.test(String(s || ""));
   const MAIL = subject => `mailto:samjhowithraj@gmail.com?subject=${encodeURIComponent(subject)}`;
   const isLab = f => f && (f.kind === "labs" || (f.kind !== "book" && /lab|\.zip/i.test(f.name || "")));
@@ -262,8 +264,8 @@
     };
     if (!u || !tok) { loginBox(u ? "Your login has expired." : ""); return; }
     post({ action: "purchases", token: tok }).then(d => {
-      const list = Array.isArray(d && d.purchases) ? d.purchases : [], em = (d && d.email) || u.email;
-      if (!list.length) { wrap(`<div class="bk-card mp-card"><h2>No products on this email yet</h2><p>Logged in as <b>${esc(em)}</b>. Bought with another email? <a href="${MAIL("My products")}">Write to us</a> with that email and we will help.</p><a class="bk-btn" href="#books">Browse the books</a></div>`); return; }
+      const list = (Array.isArray(d && d.purchases) ? d.purchases : []).map(x => { if (Array.isArray(x.items) && x.items.length) { const its = x.items.filter(i => isPaisa(i.id)); return its.length ? Object.assign({}, x, { cart_id: its[0].id, title: its[0].title || x.title }) : null; } return x; }).filter(x => x && isPaisa(x.cart_id) && (!x.brand || /paisa/i.test(String(x.brand)))), em = (d && d.email) || u.email;   // only this site's products; anything the Worker marks with another brand is dropped too
+      if (!list.length) { wrap(`<div class="bk-card mp-card"><h2>No products from Paisa Samjho Raj on this email yet</h2><p>Logged in as <b>${esc(em)}</b>. Bought on another email? <a href="${MAIL("My products")}">Contact us</a> and we will help.</p><a class="bk-btn" href="#books">Browse the books</a></div>`); return; }
       try { if (window.Cart && Cart.remove) list.forEach(x => { if (okStatus(x.status)) { Cart.remove(x.cart_id); if (x.cart_id === "money-bundle") { Cart.remove("paisa-book-1-en"); Cart.remove("paisa-book-1-hi"); } } }); } catch (e) {}
       const cards = list.map(x => {
         const when = x.date ? new Date(x.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "", st = String(x.status || "").toLowerCase();
@@ -289,7 +291,7 @@
     if (ok) setTimeout(() => { try { window.Cart && Cart.clear(); } catch (e) {} }, 1500);
     setTimeout(() => {
       if (!bad) fillMyProducts(true);
-      if (pid) post({ action: "payment", payment_id: pid }).then(d => { const el = document.getElementById("th-items"); if (el && d && Array.isArray(d.titles) && d.titles.length) el.innerHTML = "You bought: <b>" + d.titles.map(esc).join(", ") + "</b>"; }).catch(() => {});
+      if (pid) post({ action: "payment", payment_id: pid }).then(d => { const el = document.getElementById("th-items"); const ids = Array.isArray(d && d.cart_ids) ? d.cart_ids : [], ts = Array.isArray(d && d.titles) ? d.titles : [], mine = ts.filter((t, i) => isPaisa(ids[i])); if (el && mine.length) el.innerHTML = "You bought: <b>" + mine.map(esc).join(", ") + "</b>"; }).catch(() => {});
     }, 700);
     const head = ok ? "Payment received" : bad ? "Payment not completed" : "Thank you";
     const lead = ok ? "Thank you! Your payment went through." : bad ? `Dodo Payments says this payment was not completed (status: ${esc(st)}). Check your bank or UPI app. If money was taken, write to us with the reference below.` : "If your payment went through, your products are below in a minute.";
@@ -305,6 +307,7 @@
   /* downloads: one click fetches a fresh link; several files (the bundle) are listed under the card */
   document.addEventListener("click", e => {
     const dl = e.target.closest("[data-mp-dl]"), op = e.target.closest("[data-mp-open]"), b = dl || op; if (!b || b.disabled) return;
+    if (!isPaisa(b.dataset.item)) return;   // only Paisa products can be fetched from this site
     const main = b.closest(".mp-main"), msg = main && main.querySelector("[data-mp-msg]"), list = main && main.querySelector("[data-mp-files]"), tok = tokenNow(), t0 = b.textContent;
     if (!tok) { if (msg) msg.innerHTML = "Your login has expired. <a href=\"#login?next=my-products\">Log in again</a>, then tap the button."; return; }
     const w = op ? window.open("", "_blank") : null;
