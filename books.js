@@ -237,7 +237,7 @@
     const tok = tokenNow(), own = document.getElementById("bk-lo-own");
     if (!tok) { own.textContent = "Your login has expired. Log in again to see your products."; return; }
     post({ action: "purchases", token: tok }).then(r => { const list = (Array.isArray(r && r.purchases) ? r.purchases : []).filter(x => isPaisa(x.cart_id) && okStatus(x.status)).map(x => x.title); if (document.getElementById("bk-lo-own")) document.getElementById("bk-lo-own").innerHTML = list.length ? "You own: <b>" + list.map(esc).join(", ") + "</b>." : "Nothing bought yet. Purchases will appear here."; })
-      .catch(() => { if (document.getElementById("bk-lo-own")) document.getElementById("bk-lo-own").textContent = "Could not load your products right now."; });
+      .catch(err => { const el = document.getElementById("bk-lo-own"); if (!el) return; if (err && err.status === 401) { put(K_SESS, null); el.textContent = "Your login has expired. Log in again to see your products."; } else el.textContent = "Could not load your products right now."; });
   }
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeLogoutBox(); });
   function header() {
