@@ -88,7 +88,7 @@
       ".tsr-co .top{background:#104732;color:#fff;padding:16px 18px 14px;border-radius:24px 24px 0 0}.tsr-co .brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700}" +
       ".tsr-co .brand button{border:0;background:rgba(255,255,255,.18);color:#fff;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}" +
       ".tsr-co .steps{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}.tsr-co .steps b{background:rgba(255,255,255,.22);padding:7px 14px;border-radius:99px}" +
-      ".tsr-co .frame{padding:8px 12px;min-height:420px}.tsr-co .frame iframe{width:100%!important;border:0;min-height:520px}" +
+      ".tsr-co .frame{padding:8px 12px;min-height:540px}.tsr-co .frame iframe{width:100%!important;border:0;min-height:520px}" +
       ".tsr-co .bd{margin:0 16px;padding:10px 14px;border-radius:14px;background:#eef3e6}.tsr-co .bd .ln{display:flex;justify-content:space-between;margin:4px 0}.tsr-co .bd .ln.big{font-weight:700;font-size:17px}" +
       ".tsr-co .ok{margin:12px 16px 0;padding:9px 14px;border-radius:12px;background:#e7f4ea;color:#15803d;font-weight:600;font-size:14px}.tsr-co .os{margin:12px 16px 0;padding:12px 14px;border:1px solid #dfe3d2;border-radius:14px}.tsr-co .os h3{margin:0 0 8px;font-size:16px}.tsr-co .thumbs{display:flex;align-items:center;justify-content:space-between;gap:10px}.tsr-co .thumbs div{display:flex;gap:6px;flex-wrap:wrap}.tsr-co .thumbs img{width:40px;height:52px;object-fit:contain;border-radius:6px;background:#e7edd9}.tsr-co .thumbs b{font-size:18px}.tsr-co .cp{display:flex;gap:12px;align-items:center;margin:12px 16px 0;padding:10px 14px;border:1px dashed #104732;border-radius:14px}.tsr-co .cp i{font-style:normal;font-weight:700;color:#104732;font-size:20px}.tsr-co .cp b{display:block}.tsr-co .cp span{font-size:13px;color:#536459}.tsr-co .bt{padding:14px 16px 4px}.tsr-co .bt .cont{width:100%;min-height:52px;border-radius:14px;border:0;background:#104732;color:#fff;font:700 17px system-ui,sans-serif;cursor:pointer}.tsr-co .bt .cont[disabled]{opacity:.6}.tsr-cart .pay{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 0;color:#104732;font-size:13px}:root[data-theme=\"dark\"] .tsr-co .fine a{color:#3ccf8e}:root[data-theme=\"dark\"] .tsr-co .os{border-color:#24332b}:root[data-theme=\"dark\"] .tsr-co .ok{background:#16241d;color:#4ade80}:root[data-theme=\"dark\"] .tsr-co .thumbs img{background:#1d2c24}:root[data-theme=\"dark\"] .tsr-co .cp{border-color:#3ccf8e}:root[data-theme=\"dark\"] .tsr-co .cp i{color:#3ccf8e}:root[data-theme=\"dark\"] .tsr-co .cp span{color:#9fb1a7}:root[data-theme=\"dark\"] .tsr-co .bt .cont{background:#3ccf8e;color:#04140c}:root[data-theme=\"dark\"] .tsr-cart .pay{color:#3ccf8e}" +
       ".tsr-co .fine{padding:8px 16px 16px;margin:0;font-size:13px;color:#536459}.tsr-co .fine a{color:#104732}" +
@@ -105,8 +105,8 @@
       var t = e.target;
       if (t === co || t.hasAttribute("data-co-x")) { showExit(); return; }
       if (t.hasAttribute("data-co-stay")) { co.classList.add("on"); if (co.querySelector("#dodo-inline-checkout")) return; if (lastUrl) openOverlay(lastUrl, RETURN_URL); return; }
-      if (t.hasAttribute("data-co-leave")) { co.classList.remove("on"); co.innerHTML = ""; open(); }
-      if (t.hasAttribute("data-co-back")) { co.classList.remove("on"); co.innerHTML = ""; open(); }
+      if (t.hasAttribute("data-co-leave")) { sdkClose(); co.classList.remove("on"); co.innerHTML = ""; open(); }
+      if (t.hasAttribute("data-co-back")) { sdkClose(); co.classList.remove("on"); co.innerHTML = ""; open(); }
       if (t.hasAttribute("data-co-go")) { t.disabled = true; t.textContent = "Opening payment..."; checkout().then(function (ok) { if (!ok) { t.disabled = false; t.textContent = "Continue to payment"; } }); }
     });
   }
@@ -120,13 +120,20 @@
       "<div class='bt'><button type='button' class='cont' data-co-go>Continue to payment</button><p class='fine'>By continuing you agree to our <a href='terms.html'>Terms</a> and <a href='refund.html'>Refund policy</a>. Payment is handled by Dodo Payments.</p><p class='fine'>After payment, Dodo Payments emails your receipt and download link to your login email (check Spam too).</p><p class='fine'>Prices are shown in INR, plus tax. Outside India, the secure payment page shows your local currency.</p></div></div>";
     co.classList.add("on");
   }
+  var sdkBusy = false;
+  function sdkClose() { if (sdkBusy) return; sdkBusy = true; try { var s = window.DodoPaymentsCheckout; if (s && s.DodoPayments.Checkout.isOpen()) s.DodoPayments.Checkout.close(); } catch (e) {} sdkBusy = false; }   // the SDK must be closed before a re-open, else the next open() shows nothing (DM QC, 9 Dec)
+  function showProblem(m) {
+    sdkClose(); ensureCo();
+    co.innerHTML = "<div class='md'><div class='ex'><h3>" + m + "</h3><p>Nothing was charged unless you saw a payment confirmation. Go back to the cart and try again.</p><div class='row'><button type='button' class='cont' data-co-leave>Back to the cart</button></div></div></div>";
+    co.classList.add("on");
+  }
   function showExit() {
-    ensureCo();
+    sdkClose(); ensureCo();
     co.innerHTML = "<div class='md'><div class='ex'><h3>Leave the payment?</h3><p>Nothing has been charged. Your cart is saved on this device, so you can come back and pay any time.</p><div class='row'><button type='button' data-co-stay>Continue to payment</button><button type='button' class='cont' data-co-leave>Back to the cart</button></div></div></div>";
     co.classList.add("on");
   }
   function money(v, cur) { try { if (typeof v !== "number") return ""; return new Intl.NumberFormat(undefined, { style: "currency", currency: cur || "INR" }).format(v / 100); } catch (e) { return ""; } }
-  var INLINE_CHECKOUT = false;   // 3 Dec: same as the Tech site. The in-page Dodo frame was never test-bought; the full-page checkout reliably comes back to the return URL with payment_id and status on laptop, PC and phone, so use it. Set true only after a real test purchase.
+  var INLINE_CHECKOUT = true;   // 9 Dec: Raj asked to match Dimaag Dada, whose in-page Dodo frame works in real purchases (same SDK 2.2.0 pattern). If the SDK fails to load, openOverlay falls back to the full Dodo page.
   function openOverlay(url, returnUrl) {
     RETURN_URL = returnUrl || RETURN_URL; lastUrl = url;
     if (!INLINE_CHECKOUT) { location.href = url; return true; }
@@ -140,14 +147,16 @@
     function go() {
       try {
         var D = window.DodoPaymentsCheckout && window.DodoPaymentsCheckout.DodoPayments; if (!D) throw new Error("sdk");
-        paint(); close();
+        sdkClose(); paint(); close();
         if (!dodoInit || dodoMode !== mode) {
           D.Initialize({ mode: mode, displayType: "inline", onEvent: function (ev) {
             try {
               var t = ev && ev.event_type || "";
               if (t === "checkout.breakdown") { var m = ev.data && ev.data.message, bd = document.getElementById("tsr-bd"); if (m && bd) { var cur = m.currency || m.currencyCode, parts = [["Subtotal", m.subTotal], ["Tax", m.tax], ["Total", m.total]].filter(function (x) { return typeof x[1] === "number"; }); if (parts.length) { bd.hidden = false; bd.innerHTML = parts.map(function (x) { return "<div class='ln" + (x[0] === "Total" ? " big" : "") + "'><span>" + x[0] + "</span><span>" + money(x[1], cur) + "</span></div>"; }).join(""); } } }
-              else if (/succe|complet|paid/i.test(t) && !/fail|error|cancel/i.test(t)) { try { window.dispatchEvent(new CustomEvent("cart:paid")); } catch (e) {} clear(); if (RETURN_URL) setTimeout(function () { location.href = RETURN_URL; if (co) { co.classList.remove("on"); co.innerHTML = ""; } }, 600); }
-              else if (t === "checkout.error") { try { console.warn("Dodo checkout error", ev); } catch (e) {} }
+              else if (/succe|complet|paid/i.test(t) && !/fail|error|cancel/i.test(t)) { try { window.dispatchEvent(new CustomEvent("cart:paid")); } catch (e) {} clear(); if (RETURN_URL) setTimeout(function () { location.href = RETURN_URL + (RETURN_URL.indexOf("?") < 0 ? "?" : "&") + "status=succeeded"; if (co) { co.classList.remove("on"); co.innerHTML = ""; } }, 600); }
+              else if (t === "checkout.closed") { showExit(); }
+              else if (t === "checkout.link_expired") { showProblem("This checkout link expired."); }
+              else if (t === "checkout.error") { try { console.warn("Dodo checkout error", ev); } catch (e) {} showProblem("Checkout hit a problem."); }
             } catch (e) {}
           } });
           dodoInit = true; dodoMode = mode;
