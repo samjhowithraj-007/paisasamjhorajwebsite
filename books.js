@@ -1394,6 +1394,15 @@ window.PSR_I18N_RX_EXTRA = [[/^Order summary • (\d+) items?$/,["Order summary 
       .catch(err => { const el = document.getElementById("bk-lo-own"); if (!el) return; if (err && err.status === 401) { put(K_SESS, null); el.textContent = "Your login has expired. Log in again to see your products."; } else el.textContent = "Could not load your products right now."; });
   }
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeLogoutBox(); });
+  function syncNav() {   // "My Products" tab in the main menu, only while logged in (like Dimaag Dada) (Raj, 9 Dec 2026)
+    const nav = document.querySelector("nav.tabs"); if (!nav) return;
+    let t = nav.querySelector('[data-tab="my-products"]');
+    if (!user()) { if (t) t.remove(); return; }
+    if (!t) { t = document.createElement("a"); t.className = "tab"; t.href = "#my-products"; t.dataset.tab = "my-products"; t.textContent = "My Products"; const about = nav.querySelector('[data-tab="about"]'); about ? nav.insertBefore(t, about) : nav.appendChild(t); }
+    const on = /^#(my-products|my-books)/.test(location.hash);
+    if (on) { nav.querySelectorAll(".tab").forEach(x => x.removeAttribute("aria-current")); t.setAttribute("aria-current", "page"); }
+  }
+  window.addEventListener("hashchange", () => setTimeout(syncNav, 60));
   function header() {
     const u = user(), acct = u ? `<button type="button" class="hdr-acct" data-bk-um title="${esc(u.email)}">👤 <span>${esc(String(u.email).split("@")[0])}</span></button>` : `<a class="hdr-acct" href="#login"><span>Register / Log in</span></a>`;
     const cart = `<button type="button" class="hdr-cart" data-bk-open aria-label="Cart">🛒<span data-cart-count></span></button>`;
@@ -1401,6 +1410,7 @@ window.PSR_I18N_RX_EXTRA = [[/^Order summary • (\d+) items?$/,["Order summary 
       let h = el.querySelector(":scope > .hdr-acts"); if (!h) { h = document.createElement("div"); h.className = "hdr-acts"; el.classList.contains("app-title") ? el.querySelector("details").before(h) : el.prepend(h); }
       h.innerHTML = acct + cart;
     });
+    syncNav();
     try { window.dispatchEvent(new Event("storage")); } catch (e) {}
     if (window.Cart) { const n = Cart.count(); document.querySelectorAll("[data-cart-count]").forEach(x => { x.textContent = n ? String(n) : ""; x.setAttribute("data-n", String(n)); }); }
   }
