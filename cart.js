@@ -27,7 +27,7 @@
   function remove(id) { id = norm(id); save(load().filter(function (x) { return x !== id && !(id === "money-bundle" && (x === "paisa-book-1-en" || x === "paisa-book-1-hi")); })); fire(); }   // removing the bundle also drops the two singles it was made from
   function clear() { save([]); fire(); }
   function total() { return items().reduce(function (s, id) { return s + info(id).price; }, 0); }
-  function user() { try { var u = JSON.parse(localStorage.getItem("psr-user") || "null"); return u && u.email ? u : null; } catch (e) { return null; } }
+  function user() { try { var u = JSON.parse(localStorage.getItem("psr-user") || "null"), ss = JSON.parse(localStorage.getItem("psr-session") || "null"); if (!(u && u.email)) return null; if (!(ss && ss.at && (!ss.exp || ss.exp * 1000 > Date.now()))) return null; return u; } catch (e) { return null; } }   // logged in = email AND an unexpired session, the same rule as the login page
 
   /* ---- drawer + badge (Tech drawer layout, Paisa colours) ---- */
   var box, st;
