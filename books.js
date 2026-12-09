@@ -214,10 +214,7 @@
       if (ids.indexOf("paisa-book-1-en") >= 0 && ids.indexOf("paisa-book-1-hi") >= 0) Cart.add("money-bundle"); else ids.forEach(id => Cart.add(id));
       Cart.open(); return;
     }
-    const um = e.target.closest("[data-bk-um]"); const openMenus = document.querySelectorAll(".hdr-um.open");
-    if (um) { const w = um.closest(".hdr-um"), was = w.classList.contains("open"); openMenus.forEach(x => { x.classList.remove("open"); x.querySelector("[data-bk-um]").setAttribute("aria-expanded", "false"); }); if (!was) { w.classList.add("open"); um.setAttribute("aria-expanded", "true"); } return; }
-    if (openMenus.length && !e.target.closest(".hdr-umenu a")) openMenus.forEach(x => { x.classList.remove("open"); x.querySelector("[data-bk-um]").setAttribute("aria-expanded", "false"); });
-    if (e.target.closest(".hdr-umenu a")) openMenus.forEach(x => { x.classList.remove("open"); x.querySelector("[data-bk-um]").setAttribute("aria-expanded", "false"); });
+    if (e.target.closest("[data-bk-um]")) { accountBox(); return; }
     const tab = e.target.closest(".bk-tab"); if (tab) { setTab(tab.dataset.tab); return; }
     const gt = e.target.closest("[data-bk-tab]"); if (gt) { e.preventDefault(); setTab(gt.dataset.bkTab); goTo("bk-lib"); return; }
     const sc = e.target.closest("[data-bk-go]"); if (sc) { e.preventDefault(); goTo(sc.dataset.bkGo); return; }
@@ -225,12 +222,26 @@
     const c = e.target.closest("[data-bk-cart]"); if (c && window.Cart) { Cart.add(c.dataset.bkCart); Cart.open(); return; }
     const b = e.target.closest("[data-bk-buy]"); if (b && window.Cart) { Cart.add(b.dataset.bkBuy); Cart.open(); Cart.checkout(); return; }
     if (e.target.closest("[data-bk-open]") && window.Cart) { Cart.open(); return; }
-    if (e.target.closest("[data-bk-logout]")) { put(K_USER, null); put(K_SESS, null); try { header(); } catch (x) {} location.hash = "#books"; }
+    if (e.target.closest("[data-bk-logout]")) { put(K_USER, null); put(K_SESS, null); try { header(); } catch (x) {} location.hash = "#books"; return; }
+    if (e.target.closest("[data-bk-lo-yes]")) { put(K_USER, null); put(K_SESS, null); closeLogoutBox(); try { header(); } catch (x) {} location.hash = "#books"; return; }
+    if (e.target.closest("[data-bk-lo-no]") || e.target.id === "bk-lo") { closeLogoutBox(); return; }
   });
 
   /* ---- header: Register / log in + cart, on every page (desktop bar and phone title bar) ---- */
+  function closeLogoutBox() { const b = document.getElementById("bk-lo"); if (b) b.remove(); }
+  function accountBox() {   // like Dimaag Dada: click your name, a "Your account" box opens with Log out and Done (Raj, 9 Dec 2026)
+    closeLogoutBox(); const u = user(); if (!u) return;
+    const b = document.createElement("div"); b.id = "bk-lo"; b.setAttribute("role", "dialog"); b.setAttribute("aria-modal", "true"); b.setAttribute("aria-labelledby", "bk-lo-t");
+    b.innerHTML = `<div class="bk-lo-pn"><button type="button" class="bk-lo-x" data-bk-lo-no aria-label="Close">&times;</button><h3 id="bk-lo-t">Your account</h3><p>Signed in as <b>${esc(u.email)}</b></p><p id="bk-lo-own" class="bk-lo-n">Checking your products…</p><p><a class="bk-link" href="#my-products" data-bk-lo-no>Open My Products</a></p><div class="bk-lo-row"><button type="button" class="btn ghost" data-bk-lo-yes>Log out</button><button type="button" class="btn cta" data-bk-lo-no>Done</button></div></div>`;
+    document.body.appendChild(b); const d = b.querySelector(".bk-lo-row .cta"); if (d) d.focus();
+    const tok = tokenNow(), own = document.getElementById("bk-lo-own");
+    if (!tok) { own.textContent = "Your login has expired. Log in again to see your products."; return; }
+    post({ action: "purchases", token: tok }).then(r => { const list = (Array.isArray(r && r.purchases) ? r.purchases : []).filter(x => isPaisa(x.cart_id) && okStatus(x.status)).map(x => x.title); if (document.getElementById("bk-lo-own")) document.getElementById("bk-lo-own").innerHTML = list.length ? "You own: <b>" + list.map(esc).join(", ") + "</b>." : "Nothing bought yet. Purchases will appear here."; })
+      .catch(() => { if (document.getElementById("bk-lo-own")) document.getElementById("bk-lo-own").textContent = "Could not load your products right now."; });
+  }
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLogoutBox(); });
   function header() {
-    const u = user(), acct = u ? `<div class="hdr-um"><button type="button" class="hdr-acct" data-bk-um aria-haspopup="true" aria-expanded="false" title="${esc(u.email)}">👤 <span>My Products</span> <i aria-hidden="true">▾</i></button><div class="hdr-umenu" role="menu"><div class="hdr-uh"><small>Logged in as</small><b>${esc(u.email)}</b></div><a href="#my-products" role="menuitem">My Products</a><a href="#books" role="menuitem">Books</a><hr><button type="button" role="menuitem" data-bk-logout>Log out</button></div></div>` : `<a class="hdr-acct" href="#login"><span>Register / Log in</span></a>`;
+    const u = user(), acct = u ? `<button type="button" class="hdr-acct" data-bk-um title="${esc(u.email)}">👤 <span>${esc(String(u.email).split("@")[0])}</span></button>` : `<a class="hdr-acct" href="#login"><span>Register / Log in</span></a>`;
     const cart = `<button type="button" class="hdr-cart" data-bk-open aria-label="Cart">🛒<span data-cart-count></span></button>`;
     document.querySelectorAll(".bar-right, .app-title").forEach(el => {
       let h = el.querySelector(":scope > .hdr-acts"); if (!h) { h = document.createElement("div"); h.className = "hdr-acts"; el.classList.contains("app-title") ? el.querySelector("details").before(h) : el.prepend(h); }
