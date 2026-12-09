@@ -150,6 +150,10 @@
   }
   function login(q) {
     const u = user();
+    if (u) {   // already logged in: never leave the buyer on a dead-end page, send them where they were going
+      const dest = /(^|&)next=cart/.test(q || "") ? (() => { let b = "#books"; try { b = sessionStorage.getItem("psr-return") || b; sessionStorage.removeItem("psr-return"); } catch (e) {} return /^#[a-z]/i.test(b) && !/^#(login|account)/.test(b) ? b : "#books"; })() : "#my-products";
+      setTimeout(() => { location.hash = dest; if (/(^|&)next=cart/.test(q || "")) setTimeout(() => window.Cart && Cart.open(), 700); });
+    }
     if (u) return `<div class="page-head"><div><div class="eyebrow">Account</div><h1>You're logged in</h1><p class="lead">As <b>${esc(u.email)}</b>.</p></div></div><p><a class="btn cta" href="#books">Go to the books</a> <a class="btn" href="#account">Account</a></p>`;
     setTimeout(() => wireLogin(q));
     const fromCart = /(^|&)next=cart/.test(q || "");

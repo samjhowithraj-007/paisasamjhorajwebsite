@@ -19,11 +19,12 @@
   function fire() { badge(); render(); try { window.dispatchEvent(new CustomEvent("cart:change", { detail: { items: items() } })); } catch (e) {} }
   function items() {
     var a = load();
+    if (a.indexOf("paisa-book-1-en") >= 0 && a.indexOf("paisa-book-1-hi") >= 0 && a.indexOf("money-bundle") < 0) a.push("money-bundle");   // English + Hindi singles are charged as the Rs 399 bundle
     if (a.indexOf("money-bundle") >= 0) a = a.filter(function (x) { return x !== "paisa-book-1-en" && x !== "paisa-book-1-hi"; });   // the bundle replaces its two books
     return a;
   }
   function add(id) { id = norm(id); if (!info(id)) return false; var a = load(); if (a.indexOf(id) < 0) a.push(id); save(a); fire(); return true; }
-  function remove(id) { id = norm(id); save(load().filter(function (x) { return x !== id; })); fire(); }
+  function remove(id) { id = norm(id); save(load().filter(function (x) { return x !== id && !(id === "money-bundle" && (x === "paisa-book-1-en" || x === "paisa-book-1-hi")); })); fire(); }   // removing the bundle also drops the two singles it was made from
   function clear() { save([]); fire(); }
   function total() { return items().reduce(function (s, id) { return s + info(id).price; }, 0); }
   function user() { try { var u = JSON.parse(localStorage.getItem("psr-user") || "null"); return u && u.email ? u : null; } catch (e) { return null; } }
@@ -52,7 +53,7 @@
     st.textContent = withAuto(st.textContent); document.head.appendChild(st);
   }
   function ensure() {
-    if (box) return; css(); box = document.createElement("div"); box.className = "tsr-cart"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Your cart");
+    if (box) return; css(); coCss(); box = document.createElement("div"); box.className = "tsr-cart"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Your cart");
     box.innerHTML = "<div class='bg'></div><div class='pn'></div>"; document.body.appendChild(box);
     box.querySelector(".bg").addEventListener("click", close);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
@@ -64,13 +65,13 @@
       (a.length ? "<div class='strip'><b>Instant download</b> after payment &middot; ebooks, nothing is shipped</div><div class='items'>" +
         a.map(function (id) { var i = info(id); return "<div class='row'>" + (i.cover ? "<img src='" + esc(i.cover) + "' alt='' width='52' height='68'>" : "<span></span>") + "<div><div class='tt'>" + esc(i.title) + "</div><button type='button' class='rm' data-rm='" + id + "'>Remove</button></div><div class='pr'>Rs " + i.price + "</div></div>"; }).join("") + "</div>" +
         "<div class='sum'><div class='ln big'><span>Estimated total</span><span>Rs " + total() + "</span></div>" +
-        "<p class='note'>Plus tax. The final amount is shown on the " + (off ? "payment page" : "secure Dodo Payments page") + ".</p>" +
+        "<p class='note'>Plus tax. Have a coupon? Enter it on the secure Dodo Payments page, where the final amount is shown.</p>" +
         (off
           ? "<p class='soon'><b>Checkout on this site opens soon.</b></p>"
-          : "<button type='button' class='go' data-go>" + (user() ? "Check out" : "Log in to check out") + "</button>" + (user() ? "" : "<p class='note'>A free login with a 6-digit code sent to your email, no password. You come back here to finish paying.</p>") + "<p class='trust'>Secure payment by Dodo Payments</p>") + "<p class='note' id='tsrCartMsg' aria-live='polite'></p></div>"
+          : "<button type='button' class='go' data-go>" + (user() ? "Check out" : "Log in to check out") + "</button>" + (user() ? "" : "<p class='note'>A free login with a 6-digit code sent to your email, no password. You come back here to finish paying.</p>") + "<p class='pay' aria-label='Payment methods shown on the secure page'><svg viewBox='0 0 24 24' width='26' height='26' aria-hidden='true'><rect x='2' y='5' width='20' height='14' rx='3' fill='none' stroke='currentColor' stroke-width='1.8'/><path d='M2 10h20' stroke='currentColor' stroke-width='1.8'/><rect x='5' y='13.5' width='6' height='2' rx='1' fill='currentColor'/></svg><svg viewBox='0 0 24 24' width='24' height='24' aria-hidden='true'><rect x='5' y='10' width='14' height='10' rx='2.5' fill='none' stroke='currentColor' stroke-width='1.8'/><path d='M8 10V7.5a4 4 0 0 1 8 0V10' fill='none' stroke='currentColor' stroke-width='1.8'/></svg><span>Cards and other methods on the secure page</span></p><p class='trust'>Secure payment by Dodo Payments</p>") + "<p class='note' id='tsrCartMsg' aria-live='polite'></p></div>"
         : "<div class='empty'><p>Your cart is empty.</p><p><a href='#books' data-close>See the books</a></p></div>");
     p.onclick = function (e) {
-      var t = e.target; if (t.hasAttribute("data-close")) close(); var r = t.getAttribute("data-rm"); if (r) remove(r); if (t.hasAttribute("data-go")) checkout();
+      var t = e.target; if (t.hasAttribute("data-close")) close(); var r = t.getAttribute("data-rm"); if (r) remove(r); if (t.hasAttribute("data-go")) { if (user()) review(); else checkout(); }
     };
   }
   function badge() { var n = items().length; [].forEach.call(document.querySelectorAll("[data-cart-count]"), function (el) { el.textContent = n ? String(n) : ""; el.setAttribute("data-n", String(n)); if (!/tsr-cart-badge/.test(el.className)) el.className += " tsr-cart-badge"; }); }
@@ -89,6 +90,7 @@
       ".tsr-co .steps{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}.tsr-co .steps b{background:rgba(255,255,255,.22);padding:7px 14px;border-radius:99px}" +
       ".tsr-co .frame{padding:8px 12px;min-height:420px}.tsr-co .frame iframe{width:100%!important;border:0;min-height:520px}" +
       ".tsr-co .bd{margin:0 16px;padding:10px 14px;border-radius:14px;background:#eef3e6}.tsr-co .bd .ln{display:flex;justify-content:space-between;margin:4px 0}.tsr-co .bd .ln.big{font-weight:700;font-size:17px}" +
+      ".tsr-co .ok{margin:12px 16px 0;padding:9px 14px;border-radius:12px;background:#e7f4ea;color:#15803d;font-weight:600;font-size:14px}.tsr-co .os{margin:12px 16px 0;padding:12px 14px;border:1px solid #dfe3d2;border-radius:14px}.tsr-co .os h3{margin:0 0 8px;font-size:16px}.tsr-co .thumbs{display:flex;align-items:center;justify-content:space-between;gap:10px}.tsr-co .thumbs div{display:flex;gap:6px;flex-wrap:wrap}.tsr-co .thumbs img{width:40px;height:52px;object-fit:contain;border-radius:6px;background:#e7edd9}.tsr-co .thumbs b{font-size:18px}.tsr-co .cp{display:flex;gap:12px;align-items:center;margin:12px 16px 0;padding:10px 14px;border:1px dashed #104732;border-radius:14px}.tsr-co .cp i{font-style:normal;font-weight:700;color:#104732;font-size:20px}.tsr-co .cp b{display:block}.tsr-co .cp span{font-size:13px;color:#536459}.tsr-co .bt{padding:14px 16px 4px}.tsr-co .bt .cont{width:100%;min-height:52px;border-radius:14px;border:0;background:#104732;color:#fff;font:700 17px system-ui,sans-serif;cursor:pointer}.tsr-co .bt .cont[disabled]{opacity:.6}.tsr-cart .pay{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 0;color:#104732;font-size:13px}:root[data-theme=\"dark\"] .tsr-co .fine a{color:#3ccf8e}:root[data-theme=\"dark\"] .tsr-co .os{border-color:#24332b}:root[data-theme=\"dark\"] .tsr-co .ok{background:#16241d;color:#4ade80}:root[data-theme=\"dark\"] .tsr-co .thumbs img{background:#1d2c24}:root[data-theme=\"dark\"] .tsr-co .cp{border-color:#3ccf8e}:root[data-theme=\"dark\"] .tsr-co .cp i{color:#3ccf8e}:root[data-theme=\"dark\"] .tsr-co .cp span{color:#9fb1a7}:root[data-theme=\"dark\"] .tsr-co .bt .cont{background:#3ccf8e;color:#04140c}:root[data-theme=\"dark\"] .tsr-cart .pay{color:#3ccf8e}" +
       ".tsr-co .fine{padding:8px 16px 16px;margin:0;font-size:13px;color:#536459}.tsr-co .fine a{color:#104732}" +
       ".tsr-co .ex{padding:28px 22px 22px;text-align:center}.tsr-co .ex h3{margin:0 0 8px;font-size:20px;color:#153c2a}.tsr-co .ex p{margin:0 0 16px;color:#536459}" +
       ".tsr-co .row{display:grid;gap:10px}.tsr-co .row button{min-height:48px;border-radius:14px;border:1.5px solid #104732;background:#fff;color:#104732;font:700 16px system-ui,sans-serif;cursor:pointer}.tsr-co .row button.cont{background:#104732;color:#fff}" +
@@ -104,9 +106,20 @@
       if (t === co || t.hasAttribute("data-co-x")) { showExit(); return; }
       if (t.hasAttribute("data-co-stay")) { co.classList.add("on"); if (co.querySelector("#dodo-inline-checkout")) return; if (lastUrl) openOverlay(lastUrl, RETURN_URL); return; }
       if (t.hasAttribute("data-co-leave")) { co.classList.remove("on"); co.innerHTML = ""; open(); }
+      if (t.hasAttribute("data-co-back")) { co.classList.remove("on"); co.innerHTML = ""; open(); }
+      if (t.hasAttribute("data-co-go")) { t.disabled = true; t.textContent = "Opening payment..."; checkout().then(function (ok) { if (!ok) { t.disabled = false; t.textContent = "Continue to payment"; } }); }
     });
   }
   var lastUrl = "";
+  function review() {   // Tech flow: cart drawer, then Review, then payment (6 Dec 2026)
+    var a = items(); if (!a.length) return; ensureCo(); close();
+    co.innerHTML = "<div class='md'><div class='top'><div class='brand'><button type='button' data-co-back aria-label='Back to cart'>&larr;</button>Paisa Samjho Raj</div><div class='steps'><b>Review</b><span>&rsaquo;</span><span>Payment</span></div></div>" +
+      "<div class='ok'>Instant download after payment</div>" +
+      "<div class='os'><h3>Order summary &bull; " + a.length + (a.length === 1 ? " item" : " items") + "</h3><div class='thumbs'><div>" + a.map(function (id) { var i = info(id); return i.cover ? "<img src='" + esc(i.cover) + "' alt=''>" : ""; }).join("") + "</div><b>Rs " + total() + "</b></div></div>" +
+      "<div class='cp'><i>%</i><div><b>Have a coupon code?</b><span>Enter it on the next secure payment page.</span></div></div>" +
+      "<div class='bt'><button type='button' class='cont' data-co-go>Continue to payment</button><p class='fine'>By continuing you agree to our <a href='terms.html'>Terms</a> and <a href='refund.html'>Refund policy</a>. Payment is handled by Dodo Payments.</p><p class='fine'>After payment, Dodo Payments emails your receipt and download link to your login email (check Spam too).</p><p class='fine'>Prices are shown in INR, plus tax. Outside India, the secure payment page shows your local currency.</p></div></div>";
+    co.classList.add("on");
+  }
   function showExit() {
     ensureCo();
     co.innerHTML = "<div class='md'><div class='ex'><h3>Leave the payment?</h3><p>Nothing has been charged. Your cart is saved on this device, so you can come back and pay any time.</p><div class='row'><button type='button' data-co-stay>Continue to payment</button><button type='button' class='cont' data-co-leave>Back to the cart</button></div></div></div>";
@@ -171,7 +184,7 @@
       });
   }
 
-  window.Cart = { worker: WORKER, add: add, remove: remove, items: items, count: function () { return items().length; }, clear: clear, open: open, close: close, checkout: checkout, total: total, info: info, products: PRODUCTS };
+  window.Cart = { review: review, worker: WORKER, add: add, remove: remove, items: items, count: function () { return items().length; }, clear: clear, open: open, close: close, checkout: checkout, total: total, info: info, products: PRODUCTS };
   document.addEventListener("DOMContentLoaded", function () { badge(); });
   window.addEventListener("storage", function (e) { if (e.key === KEY) fire(); });
   badge();
