@@ -221,7 +221,7 @@
     const c = e.target.closest("[data-bk-cart]"); if (c && window.Cart) { Cart.add(c.dataset.bkCart); Cart.open(); return; }
     const b = e.target.closest("[data-bk-buy]"); if (b && window.Cart) { Cart.add(b.dataset.bkBuy); Cart.open(); Cart.checkout(); return; }
     if (e.target.closest("[data-bk-open]") && window.Cart) { Cart.open(); return; }
-    if (e.target.closest("[data-bk-logout]")) { put(K_USER, null); put(K_SESS, null); location.hash = "#books"; }
+    if (e.target.closest("[data-bk-logout]")) { put(K_USER, null); put(K_SESS, null); try { header(); } catch (x) {} location.hash = "#books"; }
   });
 
   /* ---- header: Register / log in + cart, on every page (desktop bar and phone title bar) ---- */
@@ -286,7 +286,7 @@
       wrap(`<div class="bk-card mp-card"><h2>Your products will appear here shortly</h2><p>We are still setting up this page. Your payment is not affected: Dodo Payments emailed your receipt and download link to <b>${esc(u.email)}</b> (check Spam and Promotions too). Please check back soon, or <a href="${MAIL("My products")}">write to us</a> and we will help.</p></div>`);
     });
   }
-  function myProducts() { document.title = "My Products · Paisa Samjho Raj"; setTimeout(() => fillMyProducts(false)); return `<div class="bk"><p class="bk-note"><a class="bk-link" href="#books">← All books</a></p><h1>My Products</h1>${myProductsHtml(false)}</div>`; }
+  function myProducts() { document.title = "My Products · Paisa Samjho Raj"; setTimeout(() => fillMyProducts(false)); return `<div class="bk"><p class="bk-note"><a class="bk-link" href="#books">← All books</a></p><h1>My Products</h1>${user() ? `<p class="bk-note">Logged in as <b>${esc(user().email)}</b> <button class="btn ghost sm" type="button" data-bk-logout>Log out</button></p>` : ""}${myProductsHtml(false)}</div>`; }
 
   function thanksPage(q) {
     const u = user(), em = u && u.email ? `<b>${esc(u.email)}</b>` : "the email you used at checkout";
