@@ -1320,6 +1320,8 @@ const I18N = {"The Verma family · Money diary": ["Verma parivaar · Money diary
 "(festival budget, no-cost EMI check, card and UPI fraud rules). Plus new lessons.":["(tyohaar budget, no-cost EMI check, card aur UPI fraud rules). Saath mein naye lessons.","(त्योहार बजट, नो-कॉस्ट EMI जाँच, कार्ड और UPI धोखाधड़ी के नियम)। साथ में नए पाठ।"],
 ") and":[") aur",") और"],
 };
+/* shop/cart/login/account Hindi text lives at the top of books.js; entries already in the dictionary win */
+for (const [k, v] of Object.entries(window.PSR_I18N_EXTRA || {})) if (!I18N[k]) I18N[k] = v;
 const I18N_RX = [
   [/^(\d+)% of the surplus$/, ["surplus ka $1%", "सरप्लस का $1%"]],
   [/^In (\d+) years · living costs (₹[\d,]+)\/month today → (₹[\d,]+)\/month at (\d+), for (\d+) years, at$/, ["$1 saal mein · rehne ka kharcha aaj $2/mahina → $4 par $3/mahina, $5 saal tak,", "$1 साल में · रहने का खर्च आज $2/महीना → $4 पर $3/महीना, $5 साल तक,"]],
@@ -1356,6 +1358,7 @@ const I18N_RX = [
   [/^(₹[\d.,]+) lakh each$/, ["$1 lakh har ek", "$1 लाख हर एक"]],
   [/^(₹[\d.,]+) lakh$/, ["$1 lakh", "$1 लाख"]], [/^(₹[\d.,]+) crore$/, ["$1 crore", "$1 करोड़"]],
 ];
+I18N_RX.push(...(window.PSR_I18N_RX_EXTRA || []));
 // Phase 2 (11 Nov 2026): calculators. Long notes are split into sentences by tr(), so each sentence is its own entry.
 Object.assign(I18N, {
 "› Grow":["› Badhao","› बढ़ाओ"],"› Plan":["› Plan","› प्लान"],"› Protect and borrow":["› Suraksha aur loan","› सुरक्षा और लोन"],

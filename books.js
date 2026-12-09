@@ -1,3 +1,1157 @@
+/* PSR-I18N-BEGIN */
+/* Hindi (हिंदी) text for the Paisa shop, cart, login, account and My Products pages. Built by shop-i18n.build.py (9 Dec 2026). Merged into the site dictionary by app.js. */
+window.PSR_I18N_EXTRA = {
+"Books by Raj": [
+"Books by Raj",
+"राज की किताबें"
+],
+"Money books for Indian families, in": [
+"Money books for Indian families, in",
+"भारतीय परिवारों के लिए पैसे की किताबें,"
+],
+"plain words.": [
+"plain words.",
+"सीधी-सरल भाषा में।"
+],
+"Follow the Verma family from the salary credit to a family plan. Worked rupee examples, real mistakes and practice with answers, in English and Hindi. Read the first chapters free before you buy.": [
+"Follow the Verma family from the salary credit to a family plan. Worked rupee examples, real mistakes and practice with answers, in English and Hindi. Read the first chapters free before you buy.",
+"वर्मा परिवार के साथ सैलरी आने से लेकर परिवार की पैसे की योजना तक चलिए। रुपये के हल किए हुए उदाहरण, असली गलतियाँ और जवाबों के साथ अभ्यास, अंग्रेज़ी और हिंदी में। खरीदने से पहले शुरू के अध्याय मुफ़्त पढ़ें।"
+],
+"Shop all books →": [
+"Shop all books →",
+"सभी किताबें देखें →"
+],
+"See inside Money Book 1": [
+"See inside Money Book 1",
+"मनी बुक 1 के अंदर देखें"
+],
+"Instant": [
+"Instant",
+"तुरंत"
+],
+"PDF download": [
+"PDF download",
+"PDF डाउनलोड"
+],
+"Free": [
+"Free",
+"मुफ़्त"
+],
+"sample chapters": [
+"sample chapters",
+"सैंपल अध्याय"
+],
+"English": [
+"English",
+"अंग्रेज़ी"
+],
+"Hindi": [
+"Hindi",
+"हिंदी"
+],
+"Instant download": [
+"Instant download",
+"तुरंत डाउनलोड"
+],
+"Ebooks, nothing is shipped": [
+"Ebooks, nothing is shipped",
+"ई-बुक, कुछ भी डाक से नहीं आता"
+],
+"Free previews": [
+"Free previews",
+"मुफ़्त झलक"
+],
+"Read chapters 1 to 3 first": [
+"Read chapters 1 to 3 first",
+"पहले अध्याय 1 से 3 पढ़ें"
+],
+"Your own numbers": [
+"Your own numbers",
+"आपके अपने आँकड़े"
+],
+"Examples you redo for your family": [
+"Examples you redo for your family",
+"ऐसे उदाहरण जिन्हें आप अपने परिवार के लिए दोबारा हल करें"
+],
+"Secure checkout": [
+"Secure checkout",
+"सुरक्षित चेकआउट"
+],
+"Payments by Dodo Payments": [
+"Payments by Dodo Payments",
+"भुगतान Dodo Payments के ज़रिए"
+],
+"Pick a goal": [
+"Pick a goal",
+"अपना लक्ष्य चुनें"
+],
+"What do you want to do?": [
+"What do you want to do?",
+"आप क्या करना चाहते हैं?"
+],
+"Fix the family budget": [
+"Fix the family budget",
+"परिवार का बजट ठीक करें"
+],
+"Salary, jars, emergency fund, insurance and loans.": [
+"Salary, jars, emergency fund, insurance and loans.",
+"सैलरी, जार, इमरजेंसी फंड, बीमा और लोन।"
+],
+"Money Book 1 →": [
+"Money Book 1 →",
+"मनी बुक 1 →"
+],
+"Teach kids and teens": [
+"Teach kids and teens",
+"बच्चों और किशोरों को सिखाएँ"
+],
+"Pocket money and first earnings with Kauri, coming soon.": [
+"Pocket money and first earnings with Kauri, coming soon.",
+"कौरी के साथ पॉकेट मनी और पहली कमाई, जल्द आ रही है।"
+],
+"See the kids books →": [
+"See the kids books →",
+"बच्चों की किताबें देखें →"
+],
+"Track it in a sheet": [
+"Track it in a sheet",
+"शीट में हिसाब रखें"
+],
+"Ready-made Excel and Google Sheets files.": [
+"Ready-made Excel and Google Sheets files.",
+"तैयार Excel और Google Sheets फ़ाइलें।"
+],
+"See the sheets →": [
+"See the sheets →",
+"शीट्स देखें →"
+],
+"Our books": [
+"Our books",
+"हमारी किताबें"
+],
+"Every book, one shelf.": [
+"Every book, one shelf.",
+"हर किताब, एक ही जगह।"
+],
+"All": [
+"All",
+"सभी"
+],
+"Family money": [
+"Family money",
+"परिवार का पैसा"
+],
+"Kids and teens": [
+"Kids and teens",
+"बच्चे और किशोर"
+],
+"Sheets": [
+"Sheets",
+"शीट्स"
+],
+"English · Hindi": [
+"English · Hindi",
+"अंग्रेज़ी · हिंदी"
+],
+"Out now": [
+"Out now",
+"अभी उपलब्ध"
+],
+"PDF · 174 pages (English) · 172 pages (Hindi) · 20 chapters": [
+"PDF · 174 pages (English) · 172 pages (Hindi) · 20 chapters",
+"PDF · 174 पृष्ठ (अंग्रेज़ी) · 172 पृष्ठ (हिंदी) · 20 अध्याय"
+],
+"per edition · plus tax at checkout": [
+"per edition · plus tax at checkout",
+"प्रति संस्करण · चेकआउट पर टैक्स अलग से"
+],
+"+ English · ₹249": [
+"+ English · ₹249",
+"+ अंग्रेज़ी · ₹249"
+],
+"+ Hindi · ₹249": [
+"+ Hindi · ₹249",
+"+ हिंदी · ₹249"
+],
+"Read the free sample →": [
+"Read the free sample →",
+"मुफ़्त सैंपल पढ़ें →"
+],
+"Ages 9–13": [
+"Ages 9–13",
+"उम्र 9–13"
+],
+"Kauri's Pocket Money Adventure": [
+"Kauri's Pocket Money Adventure",
+"कौरी का पॉकेट मनी एडवेंचर"
+],
+"Kids' money book · ages 9 to 13 · English": [
+"Kids' money book · ages 9 to 13 · English",
+"बच्चों की पैसे की किताब · उम्र 9 से 13 · अंग्रेज़ी"
+],
+"Price announced at launch": [
+"Price announced at launch",
+"कीमत लॉन्च पर बताई जाएगी"
+],
+"Teens": [
+"Teens",
+"किशोर"
+],
+"Kauri Levels Up: Money Smarts for Teens": [
+"Kauri Levels Up: Money Smarts for Teens",
+"कौरी लेवल अप: किशोरों के लिए पैसे की समझ"
+],
+"Teen money book · English": [
+"Teen money book · English",
+"किशोरों की पैसे की किताब · अंग्रेज़ी"
+],
+"Excel + Google Sheets": [
+"Excel + Google Sheets",
+"Excel + Google Sheets"
+],
+"plus tax at checkout": [
+"plus tax at checkout",
+"चेकआउट पर टैक्स अलग से"
+],
+"Prices are in rupees, plus tax at checkout. Technology and exam books are on": [
+"Prices are in rupees, plus tax at checkout. Technology and exam books are on",
+"कीमतें रुपये में हैं, चेकआउट पर टैक्स अलग से। टेक्नोलॉजी और परीक्षा की किताबें हमारी"
+],
+"our Tech site": [
+"our Tech site",
+"टेक साइट पर हैं"
+],
+"Dimaag Dada": [
+"Dimaag Dada",
+"दिमाग दादा"
+],
+"Sets": [
+"Sets",
+"सेट"
+],
+"Both editions together": [
+"Both editions together",
+"दोनों संस्करण एक साथ"
+],
+"Money Book 1: English + Hindi": [
+"Money Book 1: English + Hindi",
+"मनी बुक 1: अंग्रेज़ी + हिंदी"
+],
+"Both PDFs, English and Hindi, in one purchase, plus tax at checkout.": [
+"Both PDFs, English and Hindi, in one purchase, plus tax at checkout.",
+"दोनों PDF, अंग्रेज़ी और हिंदी, एक ही खरीद में, चेकआउट पर टैक्स अलग से।"
+],
+"for both editions, plus tax": [
+"for both editions, plus tax",
+"दोनों संस्करणों के लिए, टैक्स अलग से"
+],
+"Real pages from Money Book 1": [
+"Real pages from Money Book 1",
+"मनी बुक 1 के असली पन्ने"
+],
+"Pages from the free sample. Swipe to see more.": [
+"Pages from the free sample. Swipe to see more.",
+"मुफ़्त सैंपल के पन्ने। और देखने के लिए स्वाइप करें।"
+],
+"Chapter opener": [
+"Chapter opener",
+"अध्याय की शुरुआत"
+],
+"Chapter 1, English: what you will learn": [
+"Chapter 1, English: what you will learn",
+"अध्याय 1, अंग्रेज़ी: आप क्या सीखेंगे"
+],
+"The Verma family story": [
+"The Verma family story",
+"वर्मा परिवार की कहानी"
+],
+"Chapter 1, English": [
+"Chapter 1, English",
+"अध्याय 1, अंग्रेज़ी"
+],
+"A worked example": [
+"A worked example",
+"एक हल किया हुआ उदाहरण"
+],
+"Chapter 1: the 3 jars with rupee sums": [
+"Chapter 1: the 3 jars with rupee sums",
+"अध्याय 1: रुपये के जोड़ के साथ 3 जार"
+],
+"Hindi edition": [
+"Hindi edition",
+"हिंदी संस्करण"
+],
+"Chapter 1 in Hindi: the Verma family story": [
+"Chapter 1 in Hindi: the Verma family story",
+"हिंदी में अध्याय 1: वर्मा परिवार की कहानी"
+],
+"Read free: Hindi": [
+"Read free: Hindi",
+"मुफ़्त पढ़ें: हिंदी"
+],
+"Why our books": [
+"Why our books",
+"हमारी किताबें क्यों"
+],
+"Plain words and one family you can picture": [
+"Plain words and one family you can picture",
+"सीधी भाषा और एक ऐसा परिवार जिसे आप सामने देख सकें"
+],
+"Every sum uses rupees, and you redo it with your own numbers": [
+"Every sum uses rupees, and you redo it with your own numbers",
+"हर जोड़ रुपये में है, और आप उसे अपने आँकड़ों से दोबारा हल करते हैं"
+],
+"A free sample of chapters 1 to 3 before you pay": [
+"A free sample of chapters 1 to 3 before you pay",
+"पैसे देने से पहले अध्याय 1 से 3 का मुफ़्त सैंपल"
+],
+"Written by Raj, a technology architect with 20 years of experience": [
+"Written by Raj, a technology architect with 20 years of experience",
+"राज द्वारा लिखी गई, जो 20 साल के अनुभव वाले टेक्नोलॉजी आर्किटेक्ट हैं"
+],
+"Questions": [
+"Questions",
+"सवाल"
+],
+"What do I get after paying?": [
+"What do I get after paying?",
+"पैसे देने के बाद मुझे क्या मिलेगा?"
+],
+"A PDF ebook. The download link is shown after payment and also sent to your email. Nothing is printed or shipped.": [
+"A PDF ebook. The download link is shown after payment and also sent to your email. Nothing is printed or shipped.",
+"एक PDF ई-बुक। डाउनलोड लिंक भुगतान के बाद दिखता है और आपके ईमेल पर भी आता है। कुछ भी छपकर या डाक से नहीं आता।"
+],
+"Why do I need to log in?": [
+"Why do I need to log in?",
+"मुझे लॉग इन क्यों करना पड़ता है?"
+],
+"So your download goes to an email you have confirmed. Register or log in with your email and a 6-digit code; no password.": [
+"So your download goes to an email you have confirmed. Register or log in with your email and a 6-digit code; no password.",
+"ताकि आपका डाउनलोड उस ईमेल पर जाए जिसे आपने पक्का किया है। अपने ईमेल और 6 अंकों के कोड से रजिस्टर या लॉग इन करें; पासवर्ड की ज़रूरत नहीं।"
+],
+"Which languages?": [
+"Which languages?",
+"कौन-सी भाषाएँ?"
+],
+"Money Book 1 comes in English and Hindi (Hindi). Each edition is a separate PDF; pick the one you want, or both.": [
+"Money Book 1 comes in English and Hindi (Hindi). Each edition is a separate PDF; pick the one you want, or both.",
+"मनी बुक 1 अंग्रेज़ी और हिंदी में आती है। हर संस्करण अलग PDF है; जो चाहें चुनें, या दोनों लें।"
+],
+"Refunds?": [
+"Refunds?",
+"रिफंड?"
+],
+"If the file does not arrive or does not open, write to us within 7 days. See the": [
+"If the file does not arrive or does not open, write to us within 7 days. See the",
+"अगर फ़ाइल न आए या खुले नहीं, तो 7 दिन के अंदर हमें लिखें। देखें:"
+],
+"refund policy": [
+"refund policy",
+"रिफंड नीति"
+],
+"Financial education only, not advice. No product tips and no promised returns. Checkout is by Dodo Payments and needs a free login; tax is added on the payment page. We never see your card or UPI details.": [
+"Financial education only, not advice. No product tips and no promised returns. Checkout is by Dodo Payments and needs a free login; tax is added on the payment page. We never see your card or UPI details.",
+"सिर्फ़ वित्तीय शिक्षा, सलाह नहीं। कोई प्रोडक्ट टिप नहीं और रिटर्न का कोई वादा नहीं। चेकआउट Dodo Payments से होता है और इसके लिए मुफ़्त लॉग इन चाहिए; टैक्स भुगतान पेज पर जुड़ता है। हम आपके कार्ड या UPI की जानकारी कभी नहीं देखते।"
+],
+"← All books": [
+"← All books",
+"← सभी किताबें"
+],
+"E-book · by Raj · Money Book 1": [
+"E-book · by Raj · Money Book 1",
+"ई-बुक · राज द्वारा · मनी बुक 1"
+],
+"A money book for Indian families. Follow the Verma family through 20 chapters: the rule, worked rupee examples, real money mistakes, practice with answers, a worksheet and a free calculator in every chapter.": [
+"A money book for Indian families. Follow the Verma family through 20 chapters: the rule, worked rupee examples, real money mistakes, practice with answers, a worksheet and a free calculator in every chapter.",
+"भारतीय परिवारों के लिए पैसे की किताब। 20 अध्यायों में वर्मा परिवार के साथ चलिए: नियम, रुपये के हल किए उदाहरण, पैसे की असली गलतियाँ, जवाबों के साथ अभ्यास, एक वर्कशीट और हर अध्याय में एक मुफ़्त कैलकुलेटर।"
+],
+"View more": [
+"View more",
+"और देखें"
+],
+"Each edition is a separate PDF, so pick English, Hindi or both. The Verma family is fictional and every number is an example to redo with your own. Financial education, not advice.": [
+"Each edition is a separate PDF, so pick English, Hindi or both. The Verma family is fictional and every number is an example to redo with your own. Financial education, not advice.",
+"हर संस्करण अलग PDF है, इसलिए अंग्रेज़ी, हिंदी या दोनों चुनें। वर्मा परिवार काल्पनिक है और हर आँकड़ा एक उदाहरण है जिसे आप अपने आँकड़ों से दोबारा हल करें। वित्तीय शिक्षा, सलाह नहीं।"
+],
+"20 chapters, A4 PDF": [
+"20 chapters, A4 PDF",
+"20 अध्याय, A4 PDF"
+],
+"Worked rupee examples": [
+"Worked rupee examples",
+"रुपये के हल किए उदाहरण"
+],
+"Free sample: chapters 1 to 3": [
+"Free sample: chapters 1 to 3",
+"मुफ़्त सैंपल: अध्याय 1 से 3"
+],
+"English and Hindi": [
+"English and Hindi",
+"अंग्रेज़ी और हिंदी"
+],
+"Add English · ₹249": [
+"Add English · ₹249",
+"अंग्रेज़ी जोड़ें · ₹249"
+],
+"Add Hindi · ₹249": [
+"Add Hindi · ₹249",
+"हिंदी जोड़ें · ₹249"
+],
+"Free sample: chapters 1 to 3. Or download the PDF:": [
+"Free sample: chapters 1 to 3. Or download the PDF:",
+"मुफ़्त सैंपल: अध्याय 1 से 3। या PDF डाउनलोड करें:"
+],
+"Ebook: nothing is printed or shipped. Financial education, not advice. No promised returns.": [
+"Ebook: nothing is printed or shipped. Financial education, not advice. No promised returns.",
+"ई-बुक: कुछ भी छपकर या डाक से नहीं आता। वित्तीय शिक्षा, सलाह नहीं। रिटर्न का कोई वादा नहीं।"
+],
+"Choose your editions": [
+"Choose your editions",
+"अपने संस्करण चुनें"
+],
+"Tick the editions you want and add them to your cart together.": [
+"Tick the editions you want and add them to your cart together.",
+"जो संस्करण चाहिए उन पर टिक करें और साथ में कार्ट में जोड़ें।"
+],
+"Money Book 1: English": [
+"Money Book 1: English",
+"मनी बुक 1: अंग्रेज़ी"
+],
+"Money Book 1: Hindi": [
+"Money Book 1: Hindi",
+"मनी बुक 1: हिंदी"
+],
+"Add selected to cart": [
+"Add selected to cart",
+"चुने हुए कार्ट में जोड़ें"
+],
+"chapters": [
+"chapters",
+"अध्याय"
+],
+"pages in English": [
+"pages in English",
+"अंग्रेज़ी में पृष्ठ"
+],
+"editions": [
+"editions",
+"संस्करण"
+],
+"Why choose this book": [
+"Why choose this book",
+"यह किताब क्यों चुनें"
+],
+"The Verma family": [
+"The Verma family",
+"वर्मा परिवार"
+],
+"One fictional family from Lucknow, so every idea is a real-life rupee example and not a lecture.": [
+"One fictional family from Lucknow, so every idea is a real-life rupee example and not a lecture.",
+"लखनऊ का एक काल्पनिक परिवार, ताकि हर बात रुपये का असली उदाहरण हो, भाषण नहीं।"
+],
+"Rule, example, mistake": [
+"Rule, example, mistake",
+"नियम, उदाहरण, गलती"
+],
+"Each chapter gives the rule, worked examples and the real mistakes families make, with a better habit.": [
+"Each chapter gives the rule, worked examples and the real mistakes families make, with a better habit.",
+"हर अध्याय में नियम, हल किए उदाहरण और परिवारों की असली गलतियाँ हैं, साथ में एक बेहतर आदत।"
+],
+"Practice with answers": [
+"Practice with answers",
+"जवाबों के साथ अभ्यास"
+],
+"Do the practice page first, then check the answers at the back.": [
+"Do the practice page first, then check the answers at the back.",
+"पहले अभ्यास का पन्ना हल करें, फिर पीछे जवाब देखें।"
+],
+"A worksheet and a calculator": [
+"A worksheet and a calculator",
+"एक वर्कशीट और एक कैलकुलेटर"
+],
+"Fill the worksheet in pencil, then try the free calculator on this site.": [
+"Fill the worksheet in pencil, then try the free calculator on this site.",
+"वर्कशीट पेंसिल से भरें, फिर इस साइट का मुफ़्त कैलकुलेटर आज़माएँ।"
+],
+"Who is it for": [
+"Who is it for",
+"यह किसके लिए है"
+],
+"Salaried families who reach the 25th with an empty account": [
+"Salaried families who reach the 25th with an empty account",
+"सैलरी वाले परिवार जिनका खाता 25 तारीख तक खाली हो जाता है"
+],
+"Couples starting a first family budget": [
+"Couples starting a first family budget",
+"जो जोड़े पहला पारिवारिक बजट बना रहे हैं"
+],
+"First-time savers who want plain words, not jargon": [
+"First-time savers who want plain words, not jargon",
+"पहली बार बचत करने वाले जो सीधी भाषा चाहते हैं, मुश्किल शब्द नहीं"
+],
+"Parents who want to talk money with the family": [
+"Parents who want to talk money with the family",
+"माता-पिता जो परिवार से पैसे की बात करना चाहते हैं"
+],
+"Anyone who wants to learn before choosing any product": [
+"Anyone who wants to learn before choosing any product",
+"कोई भी जो कोई प्रोडक्ट चुनने से पहले सीखना चाहता है"
+],
+"What you will learn": [
+"What you will learn",
+"आप क्या सीखेंगे"
+],
+"Where the salary goes, with a 30-day expense log and 3 jars": [
+"Where the salary goes, with a 30-day expense log and 3 jars",
+"सैलरी कहाँ जाती है, 30 दिन के खर्च के लॉग और 3 जार के साथ"
+],
+"Needs, wants and social pressure": [
+"Needs, wants and social pressure",
+"ज़रूरतें, चाहतें और सामाजिक दबाव"
+],
+"Whether 50-30-20 fits your family": [
+"Whether 50-30-20 fits your family",
+"क्या 50-30-20 आपके परिवार पर फिट बैठता है"
+],
+"Inflation and why savings must grow": [
+"Inflation and why savings must grow",
+"महँगाई और बचत को बढ़ना क्यों चाहिए"
+],
+"How big an emergency fund should be, and where to keep it": [
+"How big an emergency fund should be, and where to keep it",
+"इमरजेंसी फंड कितना बड़ा हो और कहाँ रखें"
+],
+"Health and term insurance basics": [
+"Health and term insurance basics",
+"हेल्थ और टर्म बीमा की बुनियादी बातें"
+],
+"Credit card minimum due, EMIs and which loan to repay first": [
+"Credit card minimum due, EMIs and which loan to repay first",
+"क्रेडिट कार्ड का मिनिमम ड्यू, EMI और कौन-सा लोन पहले चुकाएँ"
+],
+"UPI fraud and 20 rules for a family money plan": [
+"UPI fraud and 20 rules for a family money plan",
+"UPI धोखाधड़ी और परिवार की पैसे की योजना के 20 नियम"
+],
+"Book details": [
+"Book details",
+"किताब का ब्योरा"
+],
+"Title": [
+"Title",
+"शीर्षक"
+],
+"Author": [
+"Author",
+"लेखक"
+],
+"Pragya Raj": [
+"Pragya Raj",
+"प्रज्ञा राज"
+],
+"Language": [
+"Language",
+"भाषा"
+],
+"English and Hindi, as separate PDFs": [
+"English and Hindi, as separate PDFs",
+"अंग्रेज़ी और हिंदी, अलग-अलग PDF में"
+],
+"Format": [
+"Format",
+"फ़ॉर्मैट"
+],
+"PDF, instant download": [
+"PDF, instant download",
+"PDF, तुरंत डाउनलोड"
+],
+"Pages": [
+"Pages",
+"पृष्ठ"
+],
+"174 (English), 172 (Hindi)": [
+"174 (English), 172 (Hindi)",
+"174 (अंग्रेज़ी), 172 (हिंदी)"
+],
+"Page size": [
+"Page size",
+"पृष्ठ का आकार"
+],
+"Chapters": [
+"Chapters",
+"अध्याय"
+],
+"Chapters 1 to 3, in English and Hindi": [
+"Chapters 1 to 3, in English and Hindi",
+"अध्याय 1 से 3, अंग्रेज़ी और हिंदी में"
+],
+"Inside the book: 20 chapters": [
+"Inside the book: 20 chapters",
+"किताब के अंदर: 20 अध्याय"
+],
+"Page numbers are for the English edition.": [
+"Page numbers are for the English edition.",
+"पृष्ठ संख्या अंग्रेज़ी संस्करण की है।"
+],
+"Basic": [
+"Basic",
+"बुनियादी"
+],
+"Does 50-30-20 fit your family?": [
+"Does 50-30-20 fit your family?",
+"क्या 50-30-20 आपके परिवार पर फिट बैठता है?"
+],
+"Diwali doesn't come \"suddenly\"": [
+"Diwali doesn't come \"suddenly\"",
+"दिवाली \"अचानक\" नहीं आती"
+],
+"Inflation: the silent thief": [
+"Inflation: the silent thief",
+"महँगाई: चुपचाप चोरी करने वाली"
+],
+"The salary went up. Why didn't the savings?": [
+"The salary went up. Why didn't the savings?",
+"सैलरी बढ़ी। बचत क्यों नहीं बढ़ी?"
+],
+"The 15-minute money meeting": [
+"The 15-minute money meeting",
+"15 मिनट की पैसे की मीटिंग"
+],
+"Intermediate": [
+"Intermediate",
+"मध्यम"
+],
+"The family report card: net worth": [
+"The family report card: net worth",
+"परिवार का रिपोर्ट कार्ड: नेट वर्थ"
+],
+"How to save your first ₹50,000": [
+"How to save your first ₹50,000",
+"अपने पहले ₹50,000 कैसे बचाएँ"
+],
+"Where to keep the emergency money": [
+"Where to keep the emergency money",
+"इमरजेंसी का पैसा कहाँ रखें"
+],
+"Is the company health insurance enough?": [
+"Is the company health insurance enough?",
+"क्या कंपनी का हेल्थ बीमा काफ़ी है?"
+],
+"How much term insurance?": [
+"How much term insurance?",
+"कितना टर्म बीमा लें?"
+],
+"Keep insurance and investment separate": [
+"Keep insurance and investment separate",
+"बीमा और निवेश अलग रखें"
+],
+"Expert": [
+"Expert",
+"एक्सपर्ट"
+],
+"The credit card minimum due is a trap": [
+"The credit card minimum due is a trap",
+"क्रेडिट कार्ड का मिनिमम ड्यू एक जाल है"
+],
+"Three loans: which one first?": [
+"Three loans: which one first?",
+"तीन लोन: कौन-सा पहले?"
+],
+"Is no-cost EMI really free?": [
+"Is no-cost EMI really free?",
+"क्या नो-कॉस्ट EMI सच में मुफ़्त है?"
+],
+"The repo rate went up: same EMI, longer loan?": [
+"The repo rate went up: same EMI, longer loan?",
+"रेपो रेट बढ़ा: वही EMI, लंबा लोन?"
+],
+"UPI fraud: 5 mistakes": [
+"UPI fraud: 5 mistakes",
+"UPI धोखाधड़ी: 5 गलतियाँ"
+],
+"20 rules, 1 family plan": [
+"20 rules, 1 family plan",
+"20 नियम, 1 परिवार की योजना"
+],
+"See a real page": [
+"See a real page",
+"एक असली पन्ना देखें"
+],
+"Which language should I pick?": [
+"Which language should I pick?",
+"मैं कौन-सी भाषा चुनूँ?"
+],
+"Money Book 1 comes in English and Hindi. Each is a separate PDF with the same 20 chapters, so pick the one you read easiest, or both.": [
+"Money Book 1 comes in English and Hindi. Each is a separate PDF with the same 20 chapters, so pick the one you read easiest, or both.",
+"मनी बुक 1 अंग्रेज़ी और हिंदी में आती है। हर एक अलग PDF है जिसमें वही 20 अध्याय हैं, इसलिए जिसमें पढ़ना आसान लगे वह चुनें, या दोनों लें।"
+],
+"Can I read a free preview first?": [
+"Can I read a free preview first?",
+"क्या मैं पहले मुफ़्त झलक पढ़ सकता/सकती हूँ?"
+],
+"Yes. Chapters 1 to 3 are free, in English and Hindi. Use the Read free buttons on this page.": [
+"Yes. Chapters 1 to 3 are free, in English and Hindi. Use the Read free buttons on this page.",
+"हाँ। अध्याय 1 से 3 मुफ़्त हैं, अंग्रेज़ी और हिंदी में। इस पेज के \"मुफ़्त पढ़ें\" बटन इस्तेमाल करें।"
+],
+"Will this make me rich or promise returns?": [
+"Will this make me rich or promise returns?",
+"क्या यह मुझे अमीर बना देगी या रिटर्न का वादा करती है?"
+],
+"No. It is financial education, not advice. The numbers are examples with a fictional family, and nothing here is a promise of returns.": [
+"No. It is financial education, not advice. The numbers are examples with a fictional family, and nothing here is a promise of returns.",
+"नहीं। यह वित्तीय शिक्षा है, सलाह नहीं। आँकड़े एक काल्पनिक परिवार के उदाहरण हैं, और यहाँ कुछ भी रिटर्न का वादा नहीं है।"
+],
+"Something wrong with my copy?": [
+"Something wrong with my copy?",
+"मेरी कॉपी में कुछ गड़बड़ है?"
+],
+"You may also like": [
+"You may also like",
+"आपको ये भी पसंद आ सकता है"
+],
+"For kids": [
+"For kids",
+"बच्चों के लिए"
+],
+"For teens": [
+"For teens",
+"किशोरों के लिए"
+],
+"Money Book 1": [
+"Money Book 1",
+"मनी बुक 1"
+],
+"Buy": [
+"Buy",
+"खरीदें"
+],
+"Register or log in": [
+"Register or log in",
+"रजिस्टर करें या लॉग इन करें"
+],
+"Register or log in with your email": [
+"Register or log in with your email",
+"अपने ईमेल से रजिस्टर करें या लॉग इन करें"
+],
+"New here? Enter your email and we will create your account. Coming back? It works the same: we send a 6-digit code to your email. No password needed.": [
+"New here? Enter your email and we will create your account. Coming back? It works the same: we send a 6-digit code to your email. No password needed.",
+"पहली बार आए हैं? अपना ईमेल डालें, हम आपका खाता बना देंगे। वापस आए हैं? वही तरीका है: हम आपके ईमेल पर 6 अंकों का कोड भेजते हैं। पासवर्ड की ज़रूरत नहीं।"
+],
+"Email": [
+"Email",
+"ईमेल"
+],
+"Send the code": [
+"Send the code",
+"कोड भेजें"
+],
+"6-digit code": [
+"6-digit code",
+"6 अंकों का कोड"
+],
+"Log in": [
+"Log in",
+"लॉग इन करें"
+],
+"Send a new code": [
+"Send a new code",
+"नया कोड भेजें"
+],
+"We use your email only to log you in and deliver your books. See the": [
+"We use your email only to log you in and deliver your books. See the",
+"हम आपका ईमेल सिर्फ़ लॉग इन करवाने और आपकी किताबें पहुँचाने के लिए इस्तेमाल करते हैं। देखें:"
+],
+"privacy policy": [
+"privacy policy",
+"प्राइवेसी नीति"
+],
+"Log in or create your account to check out.": [
+"Log in or create your account to check out.",
+"चेकआउट के लिए लॉग इन करें या खाता बनाएँ।"
+],
+"Your cart is saved.": [
+"Your cart is saved.",
+"आपका कार्ट सुरक्षित है।"
+],
+"Register / Log in": [
+"Register / Log in",
+"रजिस्टर / लॉग इन"
+],
+"My Products": [
+"My Products",
+"मेरे प्रोडक्ट"
+],
+"Log in to see your products": [
+"Log in to see your products",
+"अपने प्रोडक्ट देखने के लिए लॉग इन करें"
+],
+"Your purchases are linked to your login email. Log in with the 6-digit code we email you.": [
+"Your purchases are linked to your login email. Log in with the 6-digit code we email you.",
+"आपकी खरीदारी आपके लॉग इन ईमेल से जुड़ी है। हमारे भेजे 6 अंकों के कोड से लॉग इन करें।"
+],
+"Your login has expired.": [
+"Your login has expired.",
+"आपका लॉग इन खत्म हो गया है।"
+],
+"Loading your products…": [
+"Loading your products…",
+"आपके प्रोडक्ट लोड हो रहे हैं…"
+],
+"Logged in as": [
+"Logged in as",
+"इस ईमेल से लॉग इन:"
+],
+". Only purchases made with this email are shown.": [
+". Only purchases made with this email are shown.",
+"। सिर्फ़ इसी ईमेल से की गई खरीदारी दिखती है।"
+],
+"Missing a product? Bought on another email?": [
+"Missing a product? Bought on another email?",
+"कोई प्रोडक्ट नहीं दिख रहा? किसी दूसरे ईमेल से खरीदा था?"
+],
+"Contact us": [
+"Contact us",
+"हमसे संपर्क करें"
+],
+"Download": [
+"Download",
+"डाउनलोड"
+],
+"Open the file": [
+"Open the file",
+"फ़ाइल खोलें"
+],
+"Paid": [
+"Paid",
+"भुगतान हो गया"
+],
+"Refunded": [
+"Refunded",
+"रिफंड हो गया"
+],
+"Under review": [
+"Under review",
+"समीक्षा में"
+],
+"Status unknown": [
+"Status unknown",
+"स्थिति पता नहीं"
+],
+"This purchase was refunded, so the download is turned off.": [
+"This purchase was refunded, so the download is turned off.",
+"इस खरीदारी का रिफंड हो चुका है, इसलिए डाउनलोड बंद है।"
+],
+"This payment is under review, so the download is turned off for now. Write to us if you think this is a mistake.": [
+"This payment is under review, so the download is turned off for now. Write to us if you think this is a mistake.",
+"यह भुगतान समीक्षा में है, इसलिए अभी डाउनलोड बंद है। अगर आपको लगता है कि यह गलती है तो हमें लिखें।"
+],
+"No products from Paisa Samjho Raj on this email yet": [
+"No products from Paisa Samjho Raj on this email yet",
+"इस ईमेल पर पैसा समझो राज का अभी कोई प्रोडक्ट नहीं है"
+],
+"Browse the books": [
+"Browse the books",
+"किताबें देखें"
+],
+"Your products will appear here shortly": [
+"Your products will appear here shortly",
+"आपके प्रोडक्ट यहाँ जल्द दिखेंगे"
+],
+"Getting your link…": [
+"Getting your link…",
+"आपका लिंक लाया जा रहा है…"
+],
+"Getting a fresh link for you…": [
+"Getting a fresh link for you…",
+"आपके लिए नया लिंक लाया जा रहा है…"
+],
+"This is taking a little longer than usual. Please wait a moment…": [
+"This is taking a little longer than usual. Please wait a moment…",
+"इसमें हमेशा से थोड़ा ज़्यादा समय लग रहा है। कृपया एक पल रुकें…"
+],
+"Your files are ready. Tap each one:": [
+"Your files are ready. Tap each one:",
+"आपकी फ़ाइलें तैयार हैं। हर एक पर टैप करें:"
+],
+"Thank you": [
+"Thank you",
+"धन्यवाद"
+],
+"If your payment went through, your products are below in a minute.": [
+"If your payment went through, your products are below in a minute.",
+"अगर आपका भुगतान हो गया है, तो आपके प्रोडक्ट एक मिनट में नीचे दिखेंगे।"
+],
+"Payment done.": [
+"Payment done.",
+"भुगतान हो गया।"
+],
+"Dodo emails your receipt and download link to the email you used at checkout. No email in 10 minutes? Contact us at": [
+"Dodo emails your receipt and download link to the email you used at checkout. No email in 10 minutes? Contact us at",
+"Dodo आपकी रसीद और डाउनलोड लिंक उस ईमेल पर भेजता है जो आपने चेकआउट पर इस्तेमाल किया। 10 मिनट में ईमेल नहीं आया? हमें लिखें:"
+],
+". You can also download your files below, and every time you log in with the email you used at checkout. (Check Spam and Promotions too.)": [
+". You can also download your files below, and every time you log in with the email you used at checkout. (Check Spam and Promotions too.)",
+"। आप अपनी फ़ाइलें नीचे से भी डाउनलोड कर सकते हैं, और जब भी चेकआउट वाले ईमेल से लॉग इन करें। (स्पैम और प्रमोशन्स भी देखें।)"
+],
+"No email in 10 minutes? Contact us at": [
+"No email in 10 minutes? Contact us at",
+"10 मिनट में ईमेल नहीं आया? हमें लिखें:"
+],
+"with the email you paid with, and we will send it to you.": [
+"with the email you paid with, and we will send it to you.",
+"उस ईमेल के साथ जिससे आपने भुगतान किया, और हम इसे आपको भेज देंगे।"
+],
+"Open My Products": [
+"Open My Products",
+"मेरे प्रोडक्ट खोलें"
+],
+"Back to the books": [
+"Back to the books",
+"किताबों पर वापस जाएँ"
+],
+"Payment received": [
+"Payment received",
+"भुगतान मिल गया"
+],
+"Thank you! Your payment went through.": [
+"Thank you! Your payment went through.",
+"धन्यवाद! आपका भुगतान हो गया।"
+],
+"Payment not completed": [
+"Payment not completed",
+"भुगतान पूरा नहीं हुआ"
+],
+"You bought:": [
+"You bought:",
+"आपने खरीदा:"
+],
+"Payment reference:": [
+"Payment reference:",
+"भुगतान संदर्भ:"
+],
+"Cart": [
+"Cart",
+"कार्ट"
+],
+"after payment · ebooks, nothing is shipped": [
+"after payment · ebooks, nothing is shipped",
+"भुगतान के बाद · ई-बुक, कुछ भी डाक से नहीं आता"
+],
+"Remove": [
+"Remove",
+"हटाएँ"
+],
+"Estimated total": [
+"Estimated total",
+"अनुमानित कुल"
+],
+"Plus tax. Have a coupon? Enter it on the secure Dodo Payments page, where the final amount is shown.": [
+"Plus tax. Have a coupon? Enter it on the secure Dodo Payments page, where the final amount is shown.",
+"टैक्स अलग से। कूपन है? उसे सुरक्षित Dodo Payments पेज पर डालें, जहाँ अंतिम रकम दिखती है।"
+],
+"Check out": [
+"Check out",
+"चेकआउट करें"
+],
+"Log in to check out": [
+"Log in to check out",
+"चेकआउट के लिए लॉग इन करें"
+],
+"A free login with a 6-digit code sent to your email, no password. You come back here to finish paying.": [
+"A free login with a 6-digit code sent to your email, no password. You come back here to finish paying.",
+"मुफ़्त लॉग इन, आपके ईमेल पर आए 6 अंकों के कोड से, पासवर्ड नहीं। भुगतान पूरा करने के लिए आप यहीं वापस आते हैं।"
+],
+"Cards and other methods on the secure page": [
+"Cards and other methods on the secure page",
+"कार्ड और दूसरे तरीके सुरक्षित पेज पर"
+],
+"Secure payment by Dodo Payments": [
+"Secure payment by Dodo Payments",
+"Dodo Payments से सुरक्षित भुगतान"
+],
+"Your cart is empty.": [
+"Your cart is empty.",
+"आपका कार्ट खाली है।"
+],
+"See the books": [
+"See the books",
+"किताबें देखें"
+],
+"Review": [
+"Review",
+"समीक्षा"
+],
+"Payment": [
+"Payment",
+"भुगतान"
+],
+"Have a coupon code?": [
+"Have a coupon code?",
+"कूपन कोड है?"
+],
+"Enter it on the next secure payment page.": [
+"Enter it on the next secure payment page.",
+"उसे अगले सुरक्षित भुगतान पेज पर डालें।"
+],
+"Continue to payment": [
+"Continue to payment",
+"भुगतान पर आगे बढ़ें"
+],
+"By continuing you agree to our": [
+"By continuing you agree to our",
+"आगे बढ़कर आप इनसे सहमत होते हैं:"
+],
+"Terms": [
+"Terms",
+"शर्तों"
+],
+"and": [
+"and",
+"और"
+],
+"Refund policy": [
+"Refund policy",
+"रिफंड नीति"
+],
+". Payment is handled by Dodo Payments.": [
+". Payment is handled by Dodo Payments.",
+"। भुगतान Dodo Payments संभालता है।"
+],
+"After payment, Dodo Payments emails your receipt and download link to your login email (check Spam too).": [
+"After payment, Dodo Payments emails your receipt and download link to your login email (check Spam too).",
+"भुगतान के बाद Dodo Payments आपकी रसीद और डाउनलोड लिंक आपके लॉग इन ईमेल पर भेजता है (स्पैम भी देखें)।"
+],
+"Prices are shown in INR, plus tax. Outside India, the secure payment page shows your local currency.": [
+"Prices are shown in INR, plus tax. Outside India, the secure payment page shows your local currency.",
+"कीमतें INR में हैं, टैक्स अलग से। भारत के बाहर सुरक्षित भुगतान पेज आपकी स्थानीय मुद्रा दिखाता है।"
+],
+"Opening payment...": [
+"Opening payment...",
+"भुगतान खुल रहा है..."
+],
+"Leave the payment?": [
+"Leave the payment?",
+"भुगतान छोड़ें?"
+],
+"Nothing has been charged. Your cart is saved on this device, so you can come back and pay any time.": [
+"Nothing has been charged. Your cart is saved on this device, so you can come back and pay any time.",
+"कुछ भी नहीं कटा है। आपका कार्ट इस डिवाइस पर सुरक्षित है, इसलिए आप कभी भी लौटकर भुगतान कर सकते हैं।"
+],
+"Back to the cart": [
+"Back to the cart",
+"कार्ट पर वापस जाएँ"
+],
+"This checkout link expired.": [
+"This checkout link expired.",
+"यह चेकआउट लिंक खत्म हो गया है।"
+],
+"Checkout hit a problem.": [
+"Checkout hit a problem.",
+"चेकआउट में कोई दिक्कत आई।"
+],
+"Nothing was charged unless you saw a payment confirmation. Go back to the cart and try again.": [
+"Nothing was charged unless you saw a payment confirmation. Go back to the cart and try again.",
+"जब तक आपने भुगतान की पुष्टि नहीं देखी, कुछ भी नहीं कटा है। कार्ट पर वापस जाकर फिर कोशिश करें।"
+],
+"Too many tries. Please wait a little and try again.": [
+"Too many tries. Please wait a little and try again.",
+"बहुत ज़्यादा कोशिशें हो गईं। थोड़ा रुककर फिर कोशिश करें।"
+],
+"Payment could not be opened right now. Please try again in a minute.": [
+"Payment could not be opened right now. Please try again in a minute.",
+"अभी भुगतान नहीं खुल सका। एक मिनट बाद फिर कोशिश करें।"
+],
+"Your account": [
+"Your account",
+"आपका खाता"
+],
+"Signed in as": [
+"Signed in as",
+"इस ईमेल से लॉग इन:"
+],
+"Checking your products…": [
+"Checking your products…",
+"आपके प्रोडक्ट देखे जा रहे हैं…"
+],
+"You own:": [
+"You own:",
+"आपके पास हैं:"
+],
+"Nothing bought yet. Purchases will appear here.": [
+"Nothing bought yet. Purchases will appear here.",
+"अभी कुछ नहीं खरीदा। खरीदारी यहाँ दिखेगी।"
+],
+"Could not load your products right now.": [
+"Could not load your products right now.",
+"अभी आपके प्रोडक्ट लोड नहीं हो सके।"
+],
+"Your login has expired. Log in again to see your products.": [
+"Your login has expired. Log in again to see your products.",
+"आपका लॉग इन खत्म हो गया है। अपने प्रोडक्ट देखने के लिए फिर लॉग इन करें।"
+],
+"Log out": [
+"Log out",
+"लॉग आउट"
+],
+"Done": [
+"Done",
+"ठीक है"
+],
+"We are still setting up this page. Your payment is not affected: Dodo Payments emailed your receipt and download link to": [
+"We are still setting up this page. Your payment is not affected: Dodo Payments emailed your receipt and download link to",
+"हम यह पेज अभी तैयार कर रहे हैं। आपके भुगतान पर कोई असर नहीं है: Dodo Payments ने आपकी रसीद और डाउनलोड लिंक इस ईमेल पर भेजा है:"
+],
+"(check Spam and Promotions too). Please check back soon, or": [
+"(check Spam and Promotions too). Please check back soon, or",
+"(स्पैम और प्रमोशन्स भी देखें)। कृपया थोड़ी देर में फिर देखें, या"
+],
+"write to us": [
+"write to us",
+"हमें लिखें"
+],
+"and we will help.": [
+"and we will help.",
+"और हम मदद करेंगे।"
+],
+". No email in 10 minutes? Contact us at": [
+". No email in 10 minutes? Contact us at",
+"। 10 मिनट में ईमेल नहीं आया? हमें लिखें:"
+],
+". You can also download your files below, and every time you log in with": [
+". You can also download your files below, and every time you log in with",
+"। आप अपनी फ़ाइलें नीचे से भी डाउनलोड कर सकते हैं, और जब भी इस ईमेल से लॉग इन करें:"
+],
+". (Check Spam and Promotions too.)": [
+". (Check Spam and Promotions too.)",
+"। (स्पैम और प्रमोशन्स भी देखें।)"
+],
+"Instant download after payment": [
+"Instant download after payment",
+"भुगतान के बाद तुरंत डाउनलोड"
+],
+"Budget + EMI + Goals Tracker (Excel + Google Sheets)": [
+"Budget + EMI + Goals Tracker (Excel + Google Sheets)",
+"बजट + EMI + लक्ष्य ट्रैकर (Excel + Google Sheets)"
+],
+"Family Money Planner (Excel + Google Sheets)": [
+"Family Money Planner (Excel + Google Sheets)",
+"परिवार का मनी प्लानर (Excel + Google Sheets)"
+],
+"Money Made Simple + Paisa Samjho (English + Hindi PDF)": [
+"Money Made Simple + Paisa Samjho (English + Hindi PDF)",
+"मनी मेड सिंपल + पैसा समझो (अंग्रेज़ी + हिंदी PDF)"
+],
+"Money Made Simple: From Salary to Savings (English PDF)": [
+"Money Made Simple: From Salary to Savings (English PDF)",
+"मनी मेड सिंपल: सैलरी से बचत तक (अंग्रेज़ी PDF)"
+],
+"Paisa Samjho, Hindi edition (PDF)": [
+"Paisa Samjho, Hindi edition (PDF)",
+"पैसा समझो, हिंदी संस्करण (PDF)"
+]
+};
+window.PSR_I18N_RX_EXTRA = [[/^Order summary • (\d+) items?$/,["Order summary • $1","ऑर्डर सारांश • $1 आइटम"]],[/^(\d+) selected · (₹\d+) \+ tax$/,["$1 selected · $2 + tax","$1 चुना गया · $2 + टैक्स"]],[/^Add to cart · (₹\d+)$/,["Add to cart · $1","कार्ट में जोड़ें · $1"]],[/^Add both to cart · (₹\d+)$/,["Add both to cart · $1","दोनों कार्ट में जोड़ें · $1"]],[/^(₹\d+) · plus tax$/,["$1 · plus tax","$1 · टैक्स अलग से"]],[/^Buy · (₹\d+)$/,["Buy · $1","खरीदें · $1"]]];
+/* PSR-I18N-END */
 /* Paisa Samjho Raj (www.paisasamjhoraj.com): Books store, book pages, email-code login and account (25 Nov 2026).
    Same shape as the Tech site Books store (cart.js + Dodo checkout via the Worker, Supabase email code), Paisa theme.
    English only. Prices are display-only and must match the Dodo products (Dodo adds tax on top).
