@@ -149,7 +149,7 @@
     const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.msg || j.error_description || "Something went wrong. Please try again."); return j;
   }
   function login(q) {
-    const u = user();
+    const u = tokenNow() ? user() : null;   // an expired session is not logged in: show the code form, never bounce back to My Products
     if (u) {   // already logged in: never leave the buyer on a dead-end page, send them where they were going
       const dest = /(^|&)next=cart/.test(q || "") ? (() => { let b = "#books"; try { b = sessionStorage.getItem("psr-return") || b; sessionStorage.removeItem("psr-return"); } catch (e) {} return /^#[a-z]/i.test(b) && !/^#(login|account)/.test(b) ? b : "#books"; })() : "#my-products";
       setTimeout(() => { location.hash = dest; if (/(^|&)next=cart/.test(q || "")) setTimeout(() => window.Cart && Cart.open(), 700); });
