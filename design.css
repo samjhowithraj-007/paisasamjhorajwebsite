@@ -48,6 +48,10 @@ img.g3d{object-fit:contain;border-radius:0!important;background:none!important;f
 /* Header: register/log in + cart (25 Nov 2026) */
 .hdr-acts{display:flex;align-items:center;gap:8px}
 .hdr-acct{font-weight:700;font-size:14px;text-decoration:none;padding:7px 12px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.hdr-um{position:relative}.hdr-um .hdr-acct{cursor:pointer;background:none;color:inherit;font-family:inherit}.hdr-um .hdr-acct i{font-style:normal;font-size:11px}
+.hdr-umenu{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:220px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.2)}.hdr-um.open .hdr-umenu{display:block}
+.hdr-uh{padding:8px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:6px}.hdr-uh small{display:block;font-size:12px;opacity:.7}.hdr-uh b{display:block;font-size:14px;word-break:break-all}
+.hdr-umenu a,.hdr-umenu button{display:block;width:100%;box-sizing:border-box;text-align:left;padding:10px;border:0;border-radius:10px;background:none;color:inherit;font:600 14px/1.2 inherit;text-decoration:none;cursor:pointer}.hdr-umenu a:hover,.hdr-umenu button:hover{background:var(--green-soft)}.hdr-umenu hr{border:0;border-top:1px solid var(--line);margin:6px 0}
 .hdr-cart{position:relative;font-size:18px;line-height:1;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 10px;cursor:pointer}
 .hdr-cart .tsr-cart-badge{position:absolute;top:-6px;right:-6px;margin:0}
 .app-title .hdr-acts{margin-left:auto;gap:6px}.app-title .hdr-acct{padding:5px 9px;font-size:13px}.app-title .hdr-cart{padding:4px 8px;font-size:16px}

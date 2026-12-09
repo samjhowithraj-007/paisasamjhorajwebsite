@@ -214,6 +214,10 @@
       if (ids.indexOf("paisa-book-1-en") >= 0 && ids.indexOf("paisa-book-1-hi") >= 0) Cart.add("money-bundle"); else ids.forEach(id => Cart.add(id));
       Cart.open(); return;
     }
+    const um = e.target.closest("[data-bk-um]"); const openMenus = document.querySelectorAll(".hdr-um.open");
+    if (um) { const w = um.closest(".hdr-um"), was = w.classList.contains("open"); openMenus.forEach(x => { x.classList.remove("open"); x.querySelector("[data-bk-um]").setAttribute("aria-expanded", "false"); }); if (!was) { w.classList.add("open"); um.setAttribute("aria-expanded", "true"); } return; }
+    if (openMenus.length && !e.target.closest(".hdr-umenu a")) openMenus.forEach(x => { x.classList.remove("open"); x.querySelector("[data-bk-um]").setAttribute("aria-expanded", "false"); });
+    if (e.target.closest(".hdr-umenu a")) openMenus.forEach(x => { x.classList.remove("open"); x.querySelector("[data-bk-um]").setAttribute("aria-expanded", "false"); });
     const tab = e.target.closest(".bk-tab"); if (tab) { setTab(tab.dataset.tab); return; }
     const gt = e.target.closest("[data-bk-tab]"); if (gt) { e.preventDefault(); setTab(gt.dataset.bkTab); goTo("bk-lib"); return; }
     const sc = e.target.closest("[data-bk-go]"); if (sc) { e.preventDefault(); goTo(sc.dataset.bkGo); return; }
@@ -226,7 +230,7 @@
 
   /* ---- header: Register / log in + cart, on every page (desktop bar and phone title bar) ---- */
   function header() {
-    const u = user(), acct = u ? `<a class="hdr-acct" href="#my-products" title="${esc(u.email)}">👤 <span>My Products</span></a>` : `<a class="hdr-acct" href="#login"><span>Register / Log in</span></a>`;
+    const u = user(), acct = u ? `<div class="hdr-um"><button type="button" class="hdr-acct" data-bk-um aria-haspopup="true" aria-expanded="false" title="${esc(u.email)}">👤 <span>My Products</span> <i aria-hidden="true">▾</i></button><div class="hdr-umenu" role="menu"><div class="hdr-uh"><small>Logged in as</small><b>${esc(u.email)}</b></div><a href="#my-products" role="menuitem">My Products</a><a href="#books" role="menuitem">Books</a><hr><button type="button" role="menuitem" data-bk-logout>Log out</button></div></div>` : `<a class="hdr-acct" href="#login"><span>Register / Log in</span></a>`;
     const cart = `<button type="button" class="hdr-cart" data-bk-open aria-label="Cart">🛒<span data-cart-count></span></button>`;
     document.querySelectorAll(".bar-right, .app-title").forEach(el => {
       let h = el.querySelector(":scope > .hdr-acts"); if (!h) { h = document.createElement("div"); h.className = "hdr-acts"; el.classList.contains("app-title") ? el.querySelector("details").before(h) : el.prepend(h); }
@@ -286,7 +290,8 @@
       wrap(`<div class="bk-card mp-card"><h2>Your products will appear here shortly</h2><p>We are still setting up this page. Your payment is not affected: Dodo Payments emailed your receipt and download link to <b>${esc(u.email)}</b> (check Spam and Promotions too). Please check back soon, or <a href="${MAIL("My products")}">write to us</a> and we will help.</p></div>`);
     });
   }
-  function myProducts() { document.title = "My Products · Paisa Samjho Raj"; setTimeout(() => fillMyProducts(false)); return `<div class="bk"><p class="bk-note"><a class="bk-link" href="#books">← All books</a></p><h1>My Products</h1>${user() ? `<p class="bk-note">Logged in as <b>${esc(user().email)}</b> <button class="btn ghost sm" type="button" data-bk-logout>Log out</button></p>` : ""}${myProductsHtml(false)}</div>`; }
+  document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".hdr-um.open").forEach(x => { x.classList.remove("open"); x.querySelector("[data-bk-um]").setAttribute("aria-expanded", "false"); }); });
+  function myProducts() { document.title = "My Products · Paisa Samjho Raj"; setTimeout(() => fillMyProducts(false)); return `<div class="bk"><p class="bk-note"><a class="bk-link" href="#books">← All books</a></p><h1>My Products</h1>${myProductsHtml(false)}</div>`; }
 
   function thanksPage(q) {
     const u = user(), em = u && u.email ? `<b>${esc(u.email)}</b>` : "the email you used at checkout";
